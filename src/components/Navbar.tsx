@@ -9,8 +9,8 @@ export function Navbar() {
   const { itemCount, setCartOpen } = useCart();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-linen bg-[var(--bg-nav)] backdrop-blur-md">
-      <div className="bg-indigo px-4 py-1.5 text-center text-[11px] tracking-[0.18em] text-[#FBF8F3] uppercase">
+    <header className="sticky top-0 z-40 border-b border-[var(--glass-border)] bg-[var(--bg-nav)] backdrop-blur-xl backdrop-saturate-150">
+      <div className="bg-gradient-to-r from-[#182136] via-[#1f2a44] to-[#273556] px-4 py-1.5 text-center text-[11px] tracking-[0.18em] text-[#FBF8F3] uppercase">
         Harmattan Drop &apos;26 • Complimentary Lagos &amp; Nationwide Delivery Over ₦250,000
       </div>
 
@@ -45,7 +45,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-ink px-3.5 py-2 text-xs font-semibold tracking-[0.12em] uppercase text-ink transition hover:bg-btn hover:text-btn-fg cursor-pointer sm:px-4"
+            className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-[0.12em] uppercase text-ink transition hover:border-terracotta/50 hover:bg-btn hover:text-btn-fg cursor-pointer sm:px-4"
           >
             <span>Bag</span>
             <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-terracotta px-1.5 text-[11px] font-bold text-white">

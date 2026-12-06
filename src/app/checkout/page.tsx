@@ -159,7 +159,7 @@ export default function CheckoutPage() {
       <div className="grid gap-10 lg:grid-cols-12">
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl border border-linen bg-card p-6 sm:p-8 lg:col-span-7"
+          className="glass-panel space-y-5 rounded-2xl p-6 sm:p-8 lg:col-span-7"
         >
           <h2 className="font-display text-2xl font-semibold text-ink">
             Customer &amp; Delivery Details
@@ -263,7 +263,7 @@ export default function CheckoutPage() {
           </button>
         </form>
 
-        <aside className="h-fit rounded-2xl border border-linen bg-sand/70 p-6 sm:p-8 lg:col-span-5">
+        <aside className="glass-panel h-fit rounded-2xl p-6 sm:p-8 lg:col-span-5">
           <h2 className="font-display text-2xl font-semibold text-ink">
             Order Summary
           </h2>

@@ -94,7 +94,7 @@ function VerifyContent() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-16 sm:px-8">
-      <div className="rounded-3xl border border-linen bg-card p-8 shadow-sm sm:p-10">
+      <div className="glass-panel rounded-3xl p-8 sm:p-10">
         <span
           className={`inline-block rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${
             verified

@@ -25,10 +25,10 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-linen bg-[#181512] text-[#FBF8F3]">
+      <section className="relative overflow-hidden border-b border-linen bg-gradient-to-br from-[#161310] via-[#1c1814] to-[#1f2a44] text-[#FBF8F3]">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
           <div className="flex flex-col justify-center px-4 py-14 sm:px-8 lg:col-span-5 lg:py-24">
-            <span className="inline-block w-fit rounded-full border border-[#C59B4A]/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C59B4A]">
+            <span className="inline-block w-fit rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9AF5B] backdrop-blur-md">
               Lagos • Harmattan &apos;26
             </span>
             <h1 className="mt-6 font-display text-5xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
@@ -42,13 +42,13 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/#shop"
-                className="rounded-full bg-[#B85D3B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#C59B4A] hover:text-[#181512]"
+                className="rounded-full bg-[#B85D3B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-lg shadow-[#B85D3B]/20 transition hover:bg-[#C59B4A] hover:text-[#181512]"
               >
                 Shop Collection
               </Link>
               <Link
                 href="/#craft"
-                className="rounded-full border border-[#FBF8F3]/35 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF8F3] transition hover:border-[#FBF8F3]"
+                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF8F3] backdrop-blur-md transition hover:border-white/50 hover:bg-white/15"
               >
                 Our Craft
               </Link>
@@ -73,7 +73,7 @@ export default function HomePage() {
       <CatalogBrowser />
 
       {/* Craftsmanship Strip */}
-      <section id="craft" className="border-y border-linen bg-sand">
+      <section id="craft" className="border-y border-linen bg-gradient-to-b from-sand/70 via-sand/40 to-transparent">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
@@ -88,7 +88,7 @@ export default function HomePage() {
             {CRAFT_PILLARS.map((pillar) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-linen bg-ivory p-6"
+                className="glass-panel rounded-2xl p-6 transition hover:-translate-y-0.5"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta">
                   {pillar.region}
@@ -107,7 +107,7 @@ export default function HomePage() {
 
       {/* Lookbook Callout */}
       <section id="lookbook" className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
-        <div className="grid items-center gap-10 rounded-3xl border border-linen bg-indigo p-8 text-[#FBF8F3] sm:p-12 lg:grid-cols-2">
+        <div className="grid items-center gap-10 rounded-3xl border border-white/15 bg-gradient-to-br from-[#1c263e] via-[#1f2a44] to-[#2d2320] p-8 text-[#FBF8F3] shadow-xl sm:p-12 lg:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B4A]">
               Atelier Dispatch • Lagos &amp; Beyond

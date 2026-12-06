@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-sand">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[var(--glass-ring)] bg-sand shadow-sm">
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           <Image
             src={product.image}
@@ -26,12 +26,12 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
 
         {product.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-[#181512]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FBF8F3]">
+          <span className="absolute left-3 top-3 rounded-full border border-white/20 bg-[#181512]/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FBF8F3] backdrop-blur-md">
             {product.badge}
           </span>
         )}
 
-        <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-lg border border-linen bg-[var(--bg-overlay-card)] p-2.5 opacity-0 shadow-lg backdrop-blur-sm transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="glass-panel-strong absolute inset-x-3 bottom-3 translate-y-2 rounded-xl p-2.5 opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1">
               {product.sizes.map((s) => (

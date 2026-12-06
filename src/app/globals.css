@@ -5,8 +5,18 @@
   --bg-ivory: #fbf8f3;
   --bg-sand: #f3ede2;
   --bg-card: #ffffff;
-  --bg-nav: rgba(251, 248, 243, 0.92);
-  --bg-overlay-card: rgba(251, 248, 243, 0.95);
+  --bg-nav: rgba(251, 248, 243, 0.68);
+  --bg-overlay-card: rgba(251, 248, 243, 0.72);
+  --glass-bg: rgba(255, 252, 247, 0.58);
+  --glass-bg-strong: rgba(255, 252, 247, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-ring: rgba(24, 21, 18, 0.08);
+  --glass-shadow: 0 12px 32px -14px rgba(24, 21, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --page-gradient:
+    radial-gradient(62% 48% at 12% 8%, rgba(184, 93, 59, 0.09) 0%, transparent 72%),
+    radial-gradient(55% 44% at 88% 36%, rgba(197, 155, 74, 0.1) 0%, transparent 74%),
+    radial-gradient(60% 50% at 22% 86%, rgba(31, 42, 68, 0.06) 0%, transparent 72%),
+    linear-gradient(180deg, #fcf9f4 0%, #f7f1e7 52%, #fbf8f3 100%);
   --ink-obsidian: #181512;
   --ink-body: #3b342d;
   --ink-muted: #655d54;
@@ -21,11 +31,21 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg-ivory: #110f0d;
-    --bg-sand: #1a1714;
-    --bg-card: #1f1b17;
-    --bg-nav: rgba(17, 15, 13, 0.92);
-    --bg-overlay-card: rgba(26, 23, 20, 0.94);
+    --bg-ivory: #100e0c;
+    --bg-sand: #181512;
+    --bg-card: #1d1915;
+    --bg-nav: rgba(16, 14, 12, 0.68);
+    --bg-overlay-card: rgba(24, 21, 18, 0.74);
+    --glass-bg: rgba(28, 24, 20, 0.56);
+    --glass-bg-strong: rgba(28, 24, 20, 0.78);
+    --glass-border: rgba(255, 248, 238, 0.14);
+    --glass-ring: rgba(255, 248, 238, 0.08);
+    --glass-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 248, 238, 0.12);
+    --page-gradient:
+      radial-gradient(62% 48% at 14% 10%, rgba(209, 110, 73, 0.13) 0%, transparent 72%),
+      radial-gradient(54% 44% at 88% 38%, rgba(217, 175, 91, 0.09) 0%, transparent 74%),
+      radial-gradient(60% 50% at 24% 88%, rgba(31, 42, 68, 0.22) 0%, transparent 72%),
+      linear-gradient(180deg, #100e0c 0%, #151210 52%, #0f0d0b 100%);
     --ink-obsidian: #f5efe6;
     --ink-body: #d6cec2;
     --ink-muted: #a79e92;
@@ -40,11 +60,21 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg-ivory: #110f0d;
-  --bg-sand: #1a1714;
-  --bg-card: #1f1b17;
-  --bg-nav: rgba(17, 15, 13, 0.92);
-  --bg-overlay-card: rgba(26, 23, 20, 0.94);
+  --bg-ivory: #100e0c;
+  --bg-sand: #181512;
+  --bg-card: #1d1915;
+  --bg-nav: rgba(16, 14, 12, 0.68);
+  --bg-overlay-card: rgba(24, 21, 18, 0.74);
+  --glass-bg: rgba(28, 24, 20, 0.56);
+  --glass-bg-strong: rgba(28, 24, 20, 0.78);
+  --glass-border: rgba(255, 248, 238, 0.14);
+  --glass-ring: rgba(255, 248, 238, 0.08);
+  --glass-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 248, 238, 0.12);
+  --page-gradient:
+    radial-gradient(62% 48% at 14% 10%, rgba(209, 110, 73, 0.13) 0%, transparent 72%),
+    radial-gradient(54% 44% at 88% 38%, rgba(217, 175, 91, 0.09) 0%, transparent 74%),
+    radial-gradient(60% 50% at 24% 88%, rgba(31, 42, 68, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, #100e0c 0%, #151210 52%, #0f0d0b 100%);
   --ink-obsidian: #f5efe6;
   --ink-body: #d6cec2;
   --ink-muted: #a79e92;
@@ -84,12 +114,38 @@ html {
 }
 
 body {
-  background: var(--bg-ivory);
+  background-color: var(--bg-ivory);
+  background-image: var(--page-gradient);
+  background-attachment: fixed;
   color: var(--ink-obsidian);
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .font-display {
   font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }

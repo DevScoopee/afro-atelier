@@ -90,8 +90,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   }}
                   className={`min-w-14 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
                     selectedSize === s.size
-                      ? "bg-btn text-btn-fg"
-                      : "border border-linen bg-card text-ink hover:border-ink"
+                      ? "bg-btn text-btn-fg shadow-sm"
+                      : "glass-pill text-ink hover:border-ink"
                   } disabled:opacity-40`}
                 >
                   {s.size}
@@ -102,7 +102,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
           {/* Quantity + Add */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center rounded-full border border-linen bg-card px-2 py-1">
+            <div className="glass-pill inline-flex items-center rounded-full px-2 py-1">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}

@@ -30,7 +30,7 @@ export function CartDrawer() {
         onClick={() => setCartOpen(false)}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-ivory text-ink shadow-2xl">
+      <aside className="glass-panel-strong relative z-10 flex h-full w-full max-w-md flex-col border-l text-ink">
         <div className="flex items-center justify-between border-b border-linen px-6 py-5">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-wide">Your Bag</h2>

@@ -41,7 +41,7 @@ export function CatalogBrowser() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Aso-Oke, Adire, linen..."
-            className="w-full rounded-full border border-linen bg-card px-4 py-2 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none sm:w-64"
+            className="glass-pill w-full rounded-full px-4 py-2 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none sm:w-64"
           />
         </div>
       </div>
@@ -56,8 +56,8 @@ export function CatalogBrowser() {
               onClick={() => setActiveCategory(category)}
               className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.12em] uppercase transition cursor-pointer ${
                 active
-                  ? "bg-btn text-btn-fg"
-                  : "border border-linen bg-card text-muted hover:border-ink hover:text-ink"
+                  ? "bg-btn text-btn-fg shadow-sm"
+                  : "glass-pill text-muted hover:border-ink hover:text-ink"
               }`}
             >
               {category}
@@ -67,7 +67,7 @@ export function CatalogBrowser() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-linen bg-card p-12 text-center">
+        <div className="glass-panel mt-12 rounded-2xl p-12 text-center">
           <p className="font-display text-2xl text-ink">No pieces match your filter</p>
           <button
             type="button"
