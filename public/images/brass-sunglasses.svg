@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f0e4"/>
+      <stop offset="100%" stop-color="#e3d4be"/>
+    </linearGradient>
+    <linearGradient id="tortoise" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4e2a16"/>
+      <stop offset="45%" stop-color="#9e5b27"/>
+      <stop offset="100%" stop-color="#2c170b"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b211a" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#14100d" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <!-- Travertine Plinth -->
+  <rect x="115" y="455" width="370" height="175" rx="14" fill="#d9cab4"/>
+  <rect x="115" y="455" width="370" height="18" rx="6" fill="#ebe0cf"/>
+  <ellipse cx="300" cy="458" rx="170" ry="16" fill="#181512" opacity="0.2"/>
+  <!-- Brushed Brass Temples -->
+  <path d="M130 375 L200 315 L230 315" stroke="#c59b4a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M470 375 L400 315 L370 315" stroke="#c59b4a" stroke-width="8" stroke-linecap="round"/>
+  <!-- Tortoise Acetate Frame -->
+  <rect x="126" y="346" width="154" height="106" rx="34" fill="url(#tortoise)" stroke="#c59b4a" stroke-width="3"/>
+  <rect x="320" y="346" width="154" height="106" rx="34" fill="url(#tortoise)" stroke="#c59b4a" stroke-width="3"/>
+  <!-- Brass Bridge -->
+  <path d="M276 378 C292 364 308 364 324 378" stroke="#c59b4a" stroke-width="9" stroke-linecap="round"/>
+  <!-- Lenses -->
+  <rect x="139" y="358" width="128" height="82" rx="25" fill="url(#lens)"/>
+  <rect x="333" y="358" width="128" height="82" rx="25" fill="url(#lens)"/>
+  <!-- Studio Reflections -->
+  <path d="M155 375 L195 365 L175 425 L148 425 Z" fill="#ffffff" opacity="0.14"/>
+  <path d="M349 375 L389 365 L369 425 L342 425 Z" fill="#ffffff" opacity="0.14"/>
+</svg>

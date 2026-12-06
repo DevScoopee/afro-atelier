@@ -1,7 +1,29 @@
-export type ProductCategory = "Outerwear" | "Shirts" | "Sets" | "Dresses & Kaftans" | "Accessories";
+export type ProductCategory =
+  | "Outerwear"
+  | "Shirts"
+  | "Sets"
+  | "Dresses & Kaftans"
+  | "Caps"
+  | "Hijabs"
+  | "Sunglasses"
+  | "Jewellery"
+  | "Footwear"
+  | "Accessories";
+
+export type SizeLabel =
+  | "S"
+  | "M"
+  | "L"
+  | "XL"
+  | "One Size"
+  | "40"
+  | "41"
+  | "42"
+  | "43"
+  | "44";
 
 export interface ProductSizeStock {
-  size: "S" | "M" | "L" | "XL" | "One Size";
+  size: SizeLabel;
   stock: number;
 }
 
@@ -164,6 +186,106 @@ export const PRODUCTS: Product[] = [
     featured: true,
   },
   {
+    id: "prod_cap_07",
+    slug: "iseyin-aso-oke-cap",
+    name: "Iseyin Woven Aso-Oke Cap",
+    subtitle: "Structured 6-panel indigo & burnished gold weave",
+    category: "Caps",
+    collection: "Harmattan Drop '26",
+    priceNgn: 34000,
+    image: "/images/aso-oke-cap.svg",
+    badge: "New",
+    craftOrigin: "Woven in Iseyin, finished in Lagos",
+    fabric: "Hand-loomed Aso-Oke cotton exterior with breathable sweatband",
+    care: "Spot clean with cool damp cloth.",
+    fitNote: "Adjustable rear leather strap fits 54cm – 61cm head circumference.",
+    description:
+      "Architectural 6-panel cap bringing heritage Yoruba strip-weave into daily sunwear, finished with a burnished brass buckle.",
+    sizes: [{ size: "One Size", stock: 14 }],
+    featured: true,
+  },
+  {
+    id: "prod_hijab_08",
+    slug: "abeokuta-adire-silk-hijab",
+    name: "Abeokuta Adire Silk Hijab",
+    subtitle: "Indigo & terracotta hand-dyed modal-silk drape",
+    category: "Hijabs",
+    collection: "Harmattan Drop '26",
+    priceNgn: 42000,
+    image: "/images/adire-hijab.svg",
+    badge: "Small Batch",
+    craftOrigin: "Hand-dyed in Abeokuta, Ogun State",
+    fabric: "75% breathable modal, 25% mulberry silk — non-slip matte sheen",
+    care: "Gentle cold hand wash; steam on low.",
+    fitNote: "Generous 190cm × 75cm drape for effortless layered wrapping.",
+    description:
+      "Lightweight indigo and warm terracotta Adire wrap crafted to breathe in tropical warmth while framing the face cleanly.",
+    sizes: [{ size: "One Size", stock: 11 }],
+    featured: true,
+  },
+  {
+    id: "prod_sunglasses_09",
+    slug: "ikoyi-brass-sunglasses",
+    name: "Ikoyi Tortoise & Brass Frames",
+    subtitle: "Amber tortoise acetate with UV400 smoked lenses",
+    category: "Sunglasses",
+    collection: "Atelier Objects",
+    priceNgn: 58000,
+    image: "/images/brass-sunglasses.svg",
+    craftOrigin: "Designed in Lagos; hand-finished acetate & brass",
+    fabric: "Plant-based amber tortoise acetate, brushed brass bridge & UV400 lenses",
+    care: "Wipe with included microfiber cloth; store in leather case.",
+    fitNote: "Medium-wide unisex square silhouette (52-20-145mm).",
+    description:
+      "Warm amber tortoise frames bridged with brushed gold-tone brass, engineered for glare-free Lagos afternoons.",
+    sizes: [{ size: "One Size", stock: 9 }],
+    featured: true,
+  },
+  {
+    id: "prod_jewellery_10",
+    slug: "kano-brass-collar-necklace",
+    name: "Kano Brass & Bead Necklace",
+    subtitle: "Hammered burnished brass discs & terracotta beads",
+    category: "Jewellery",
+    collection: "Atelier Objects",
+    priceNgn: 48000,
+    image: "/images/brass-jewellery.svg",
+    badge: "Artisan Made",
+    craftOrigin: "Forged & strung by artisans in Kano",
+    fabric: "Recycled hammered brass, natural fired terracotta clay beads",
+    care: "Avoid water & perfume; buff softly with dry cotton cloth.",
+    fitNote: "Adjustable 42cm – 48cm layered collar drop.",
+    description:
+      "Two-tier statement necklace balancing hand-hammered brass medallions with earthy terracotta clay beads.",
+    sizes: [{ size: "One Size", stock: 8 }],
+    featured: true,
+  },
+  {
+    id: "prod_footwear_11",
+    slug: "benin-leather-loafers",
+    name: "Benin Woven Leather Loafers",
+    subtitle: "Cognac vegetable-tanned mules with Aso-Oke strap",
+    category: "Footwear",
+    collection: "Earth & Loom",
+    priceNgn: 112000,
+    image: "/images/benin-loafers.svg",
+    badge: "Limited",
+    craftOrigin: "Leather tanned in Kano; lasted in Lagos",
+    fabric: "Full-grain cognac calfskin, hand-loomed Aso-Oke vamp strap, stacked sole",
+    care: "Brush dust gently; nourish leather with neutral balm.",
+    fitNote: "True to EU sizing. Size up if between sizes.",
+    description:
+      "Slip-on tailored mule loafers crafted from supple cognac leather and crowned with an indigo-and-gold Aso-Oke instep band.",
+    sizes: [
+      { size: "40", stock: 3 },
+      { size: "41", stock: 5 },
+      { size: "42", stock: 6 },
+      { size: "43", stock: 4 },
+      { size: "44", stock: 2 },
+    ],
+    featured: true,
+  },
+  {
     id: "prod_tote_06",
     slug: "kano-loomed-weekender-tote",
     name: "Kano Loomed Weekender Tote",
@@ -193,7 +315,7 @@ export const LOOKBOOK_ENTRIES: LookbookEntry[] = [
     story:
       "Architectural indigo Aso-Oke layered over raw ivory tailoring—structured for crisp harmattan evenings without losing breathability.",
     image: "/images/hero-atelier.jpg",
-    productSlugs: ["iseyin-cropped-aso-oke-jacket", "eko-raw-linen-agbada-overshirt"],
+    productSlugs: ["iseyin-cropped-aso-oke-jacket", "eko-raw-linen-agbada-overshirt", "benin-leather-loafers"],
   },
   {
     id: "look-02",
@@ -201,9 +323,9 @@ export const LOOKBOOK_ENTRIES: LookbookEntry[] = [
     title: "Indigo & Terracotta Resist",
     location: "Abeokuta Dye Pits",
     story:
-      "Cassava-paste resist motifs meet lightweight organic cotton-silk, paired with hand-burnished Kano leather carryware.",
+      "Cassava-paste resist motifs meet lightweight organic cotton-silk, paired with hand-burnished Kano leather carryware and brass frames.",
     image: "/images/adire-shirt.jpg",
-    productSlugs: ["abeokuta-adire-camp-shirt", "kano-loomed-weekender-tote"],
+    productSlugs: ["abeokuta-adire-camp-shirt", "ikoyi-brass-sunglasses", "kano-loomed-weekender-tote"],
   },
   {
     id: "look-03",
@@ -211,9 +333,9 @@ export const LOOKBOOK_ENTRIES: LookbookEntry[] = [
     title: "Earth & Loom Study",
     location: "Victoria Island Studio",
     story:
-      "Ochre mudcloth geometry and burnt sienna linen kaftan tailoring designed for effortless day-to-evening movement.",
+      "Ochre mudcloth geometry and burnt sienna linen kaftan tailoring accented with hammered Kano brass and woven Aso-Oke headwear.",
     image: "/images/mudcloth-set.jpg",
-    productSlugs: ["bogolanfini-pleated-set", "kumasi-draped-kaftan-tunic"],
+    productSlugs: ["bogolanfini-pleated-set", "kumasi-draped-kaftan-tunic", "kano-brass-collar-necklace"],
   },
 ];
 
@@ -223,6 +345,11 @@ export const CATEGORIES: ("All" | ProductCategory)[] = [
   "Shirts",
   "Sets",
   "Dresses & Kaftans",
+  "Caps",
+  "Hijabs",
+  "Sunglasses",
+  "Jewellery",
+  "Footwear",
   "Accessories",
 ];
 
