@@ -1,0 +1,163 @@
+import Image from "next/image";
+import Link from "next/link";
+import { CatalogBrowser } from "@/components/CatalogBrowser";
+import { BRAND } from "@/lib/brand";
+
+const CRAFT_PILLARS = [
+  {
+    region: "Iseyin, Oyo State",
+    title: "Hand-Loomed Aso-Oke",
+    copy: "Narrow-strip cotton woven on wooden floor looms by third-generation weavers, cut into structured modern outerwear.",
+  },
+  {
+    region: "Abeokuta, Ogun State",
+    title: "Natural Indigo Adire",
+    copy: "Hand-painted cassava-paste resist patterns dipped in deep fermented indigo and warm terracotta earth pigments.",
+  },
+  {
+    region: "Kano & Lagos",
+    title: "Tanned Leather & Tailoring",
+    copy: "Full-grain vegetable-tanned hides and subtle geometric embroidery finished in small, traceable Lagos atelier runs.",
+  },
+];
+
+export default function HomePage() {
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-[#E6DDD0] bg-[#181512] text-[#FBF8F3]">
+        <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
+          <div className="flex flex-col justify-center px-4 py-14 sm:px-8 lg:col-span-5 lg:py-24">
+            <span className="inline-block w-fit rounded-full border border-[#C59B4A]/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C59B4A]">
+              Lagos • Harmattan &apos;26
+            </span>
+            <h1 className="mt-6 font-display text-5xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
+              Woven Heritage.
+              <br />
+              Modern Form.
+            </h1>
+            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#CFC6B8] sm:text-base">
+              {BRAND.description}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/#shop"
+                className="rounded-full bg-[#B85D3B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#C59B4A] hover:text-[#181512]"
+              >
+                Shop Collection
+              </Link>
+              <Link
+                href="/#craft"
+                className="rounded-full border border-[#FBF8F3]/35 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF8F3] transition hover:border-[#FBF8F3]"
+              >
+                Our Craft
+              </Link>
+            </div>
+          </div>
+
+          <div className="relative min-h-[380px] sm:min-h-[480px] lg:col-span-7 lg:min-h-[600px]">
+            <Image
+              src="/images/hero-atelier.jpg"
+              alt="Afro Atelier Harmattan Drop wearing tailored indigo Aso-Oke jacket"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#181512]/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#181512] lg:via-transparent lg:to-transparent" />
+          </div>
+        </div>
+      </section>
+
+      {/* Catalog Grid */}
+      <CatalogBrowser />
+
+      {/* Craftsmanship Strip */}
+      <section id="craft" className="border-y border-[#E6DDD0] bg-[#F3EDE2]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B85D3B]">
+              Provenance &amp; Textiles
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#181512] sm:text-4xl">
+              Every textile carries a city, a loom, and a hand.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {CRAFT_PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="rounded-2xl border border-[#E6DDD0] bg-[#FBF8F3] p-6"
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B85D3B]">
+                  {pillar.region}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-[#181512]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#655D54]">
+                  {pillar.copy}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lookbook Callout */}
+      <section id="lookbook" className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
+        <div className="grid items-center gap-10 rounded-3xl border border-[#E6DDD0] bg-[#1F2A44] p-8 text-[#FBF8F3] sm:p-12 lg:grid-cols-2">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B4A]">
+              Web First • Mobile App Next
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
+              Built for Lagos, Abuja, Accra, and the diaspora.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#D8DFEC]">
+              Pay securely in Naira with Paystack (Card, Bank Transfer, USSD). Every piece is
+              served from a clean JSON catalog and order API—ready to power our upcoming mobile
+              app with zero duplicate inventory.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/products/iseyin-cropped-aso-oke-jacket"
+                className="rounded-full bg-[#FBF8F3] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#181512] transition hover:bg-[#C59B4A]"
+              >
+                View Signature Jacket
+              </Link>
+              <Link
+                href="/checkout"
+                className="rounded-full border border-[#FBF8F3]/40 px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#FBF8F3] transition hover:border-[#FBF8F3]"
+              >
+                Go to Checkout
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-xl">
+              <Image
+                src="/images/adire-shirt.jpg"
+                alt="Abeokuta Adire Camp Shirt"
+                fill
+                sizes="(max-width: 1024px) 45vw, 22vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative mt-6 aspect-[3/4] overflow-hidden rounded-xl">
+              <Image
+                src="/images/kente-kaftan.jpg"
+                alt="Kumasi Draped Kaftan Tunic"
+                fill
+                sizes="(max-width: 1024px) 45vw, 22vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
