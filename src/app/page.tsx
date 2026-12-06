@@ -22,15 +22,6 @@ const CRAFT_PILLARS = [
   },
 ];
 
-const MARQUEE_ITEMS = [
-  "Harmattan Drop '26",
-  "Hand-Loomed in Iseyin",
-  "Natural Indigo Adire",
-  "Bespoke Sizing Available",
-  "Tailored in Lagos",
-  "Paystack Card & Bank Transfer",
-];
-
 export default function HomePage() {
   return (
     <div>
@@ -93,18 +84,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* Editorial Marquee */}
-      <div className="overflow-hidden border-b border-linen bg-sand/70 py-3">
-        <div className="aa-marquee-track items-center gap-8 text-[11px] font-semibold uppercase tracking-[0.22em] text-muted">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((text, idx) => (
-            <span key={`${text}-${idx}`} className="inline-flex items-center gap-8 whitespace-nowrap">
-              <span>{text}</span>
-              <span className="h-1 w-1 rounded-full bg-terracotta" />
-            </span>
-          ))}
-        </div>
-      </div>
 
       {/* Catalog Grid */}
       <CatalogBrowser />
