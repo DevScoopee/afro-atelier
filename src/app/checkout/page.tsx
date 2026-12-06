@@ -248,10 +248,8 @@ export default function CheckoutPage() {
 
           <div className="rounded-xl bg-[#F3EDE2] p-4 text-xs leading-relaxed text-[#655D54]">
             <strong className="text-[#181512]">Paystack Card, Bank Transfer &amp; USSD:</strong>{" "}
-            When <code className="font-mono text-[#181512]">PAYSTACK_SECRET_KEY</code> is set in{" "}
-            <code className="font-mono text-[#181512]">.env.local</code>, you are redirected to
-            Paystack&apos;s hosted checkout. Without a key set, clicking Pay runs our local Demo
-            Sandbox so you can test the full receipt verification flow.
+            Encrypted checkout powered by Paystack. Complete your order quickly using your debit
+            card, instant bank transfer, or USSD.
           </div>
 
           <button

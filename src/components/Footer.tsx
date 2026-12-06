@@ -33,8 +33,13 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/#lookbook" className="hover:text-white">
+                Lookbook
+              </Link>
+            </li>
+            <li>
               <Link href="/checkout" className="hover:text-white">
-                Paystack Checkout
+                Checkout
               </Link>
             </li>
           </ul>
@@ -42,27 +47,20 @@ export function Footer() {
 
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B4A]">
-            Mobile-Ready Store API
+            Client Care &amp; Delivery
           </h3>
-          <p className="mt-4 text-sm leading-relaxed text-[#CFC6B8]">
-            Catalog and checkout endpoints are exposed as JSON REST routes so a future React Native
-            or Flutter app shares the exact same inventory and Paystack flow:
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2 text-xs font-mono text-[#FBF8F3]">
-            <Link
-              href="/api/products"
-              className="rounded border border-[#3B342D] px-2.5 py-1 hover:border-[#C59B4A]"
-            >
-              GET /api/products
-            </Link>
-            <span className="rounded border border-[#3B342D] px-2.5 py-1">
-              POST /api/checkout/paystack
-            </span>
-          </div>
+          <ul className="mt-4 space-y-2.5 text-sm text-[#CFC6B8]">
+            <li>Lagos dispatch: 1–2 business days</li>
+            <li>Nationwide delivery: 3–5 business days</li>
+            <li>Complimentary delivery on orders over ₦250,000</li>
+            <li className="text-xs text-[#9C9386]">
+              Card, Bank Transfer &amp; USSD accepted via Paystack
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-[#2E2823] px-4 py-4 text-center text-xs text-[#9C9386]">
-        © 2026 {BRAND.name}. Built with Next.js + Tailwind CSS.
+        © 2026 {BRAND.name}. All rights reserved.
       </div>
     </footer>
   );

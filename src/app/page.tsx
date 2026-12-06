@@ -110,15 +110,14 @@ export default function HomePage() {
         <div className="grid items-center gap-10 rounded-3xl border border-[#E6DDD0] bg-[#1F2A44] p-8 text-[#FBF8F3] sm:p-12 lg:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B4A]">
-              Web First • Mobile App Next
+              Atelier Dispatch • Lagos &amp; Beyond
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
               Built for Lagos, Abuja, Accra, and the diaspora.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#D8DFEC]">
-              Pay securely in Naira with Paystack (Card, Bank Transfer, USSD). Every piece is
-              served from a clean JSON catalog and order API—ready to power our upcoming mobile
-              app with zero duplicate inventory.
+              Crafted in limited runs and dispatched directly from our Lagos studio. Pay
+              effortlessly in Naira via Card, Bank Transfer, or USSD through Paystack.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
