@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeContext";
+import { WishlistProvider } from "@/components/WishlistContext";
+import { ToastProvider } from "@/components/ToastContext";
 import { CartProvider } from "@/components/CartContext";
 import { Navbar } from "@/components/Navbar";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -43,12 +45,16 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-ivory text-ink">
         <ThemeProvider>
-          <CartProvider>
-            <Navbar />
-            <CartDrawer />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </CartProvider>
+          <ToastProvider>
+            <WishlistProvider>
+              <CartProvider>
+                <Navbar />
+                <CartDrawer />
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </CartProvider>
+            </WishlistProvider>
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>

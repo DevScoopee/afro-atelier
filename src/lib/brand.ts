@@ -4,9 +4,11 @@ export const BRAND = {
   tagline: "Contemporary African Tailoring & Heritage Textiles",
   description:
     "Small-batch silhouettes crafted in Lagos from hand-loomed Aso-Oke, natural indigo Adire, and architectural linen.",
-  city: "Lagos, Nigeria",
+  city: "Victoria Island, Lagos",
   email: "atelier@afroatelier.example",
   instagram: "@afroatelier.ng",
+  whatsappNumber: "2348000000000",
+  atelierHours: "Tue – Sat • 10:00 AM – 6:00 PM WAT",
   currency: {
     code: "NGN" as const,
     symbol: "₦",
@@ -21,4 +23,8 @@ export const BRAND = {
 
 export function formatNgn(amount: number): string {
   return `${BRAND.currency.symbol}${amount.toLocaleString(BRAND.currency.locale)}`;
+}
+
+export function buildWhatsappUrl(message: string): string {
+  return `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }

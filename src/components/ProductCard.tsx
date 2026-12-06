@@ -6,11 +6,27 @@ import { useState } from "react";
 import type { Product } from "@/lib/catalog";
 import { formatNgn } from "@/lib/brand";
 import { useCart } from "./CartContext";
+import { useWishlist } from "./WishlistContext";
+import { useToast } from "./ToastContext";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
+  const { isSaved, toggleSaved } = useWishlist();
+  const { showToast } = useToast();
+
   const defaultSize = product.sizes.find((s) => s.stock > 0)?.size ?? "M";
   const [selectedSize, setSelectedSize] = useState<string>(defaultSize);
+  const saved = isSaved(product.id);
+
+  function handleSaveToggle() {
+    const nowSaved = toggleSaved(product.id);
+    showToast(nowSaved ? `Saved ${product.name}` : `Removed ${product.name} from saved`);
+  }
+
+  function handleQuickAdd() {
+    addItem(product, selectedSize, 1);
+    showToast(`Added ${product.name} (${selectedSize}) to bag`);
+  }
 
   return (
     <article className="group flex flex-col">
@@ -30,6 +46,24 @@ export function ProductCard({ product }: { product: Product }) {
             {product.badge}
           </span>
         )}
+
+        <button
+          type="button"
+          onClick={handleSaveToggle}
+          aria-label={saved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
+          aria-pressed={saved}
+          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#181512]/55 text-white backdrop-blur-md transition hover:scale-105 hover:bg-[#181512]/80 cursor-pointer"
+        >
+          <svg
+            className={`h-4 w-4 transition ${saved ? "text-[#D16E49]" : "text-white"}`}
+            viewBox="0 0 24 24"
+            fill={saved ? "currentColor" : "none"}
+            stroke="currentColor"
+            strokeWidth="1.8"
+          >
+            <path d="M12 21s-6.7-4.35-9.33-8.1C.73 10.12 1.4 6.2 4.6 4.65a5.28 5.28 0 0 1 6.13 1.15L12 7.1l1.27-1.3a5.28 5.28 0 0 1 6.13-1.15c3.2 1.55 3.87 5.47 1.93 8.25C18.7 16.65 12 21 12 21z" />
+          </svg>
+        </button>
 
         <div className="glass-panel-strong absolute inset-x-3 bottom-3 translate-y-2 rounded-xl p-2.5 opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
           <div className="flex items-center justify-between gap-2">
@@ -52,7 +86,7 @@ export function ProductCard({ product }: { product: Product }) {
             </div>
             <button
               type="button"
-              onClick={() => addItem(product, selectedSize, 1)}
+              onClick={handleQuickAdd}
               className="shrink-0 rounded-full bg-terracotta px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white transition hover:bg-btn hover:text-btn-fg cursor-pointer"
             >
               + Add
