@@ -152,12 +152,12 @@ export function ProductDetailClient({ product }: { product: Product }) {
           </div>
 
           {/* Quantity + Add */}
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <div className="glass-pill inline-flex items-center rounded-full px-2 py-1">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="glass-pill inline-flex w-fit items-center rounded-full px-2 py-1">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-3 py-1.5 text-sm font-semibold hover:text-terracotta cursor-pointer"
+                className="px-3.5 py-2 text-sm font-semibold hover:text-terracotta cursor-pointer"
               >
                 −
               </button>
@@ -165,7 +165,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(selectedStock || 1, q + 1))}
-                className="px-3 py-1.5 text-sm font-semibold hover:text-terracotta cursor-pointer"
+                className="px-3.5 py-2 text-sm font-semibold hover:text-terracotta cursor-pointer"
               >
                 +
               </button>
@@ -175,7 +175,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               type="button"
               disabled={selectedStock === 0}
               onClick={handleAddToBag}
-              className="flex-1 rounded-full bg-terracotta px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md transition hover:bg-btn hover:text-btn-fg disabled:opacity-40 cursor-pointer"
+              className="w-full rounded-full bg-terracotta px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-md transition hover:bg-btn hover:text-btn-fg disabled:opacity-40 cursor-pointer sm:flex-1 sm:py-3.5"
             >
               Add to Bag — {formatNgn(product.priceNgn * quantity)}
             </button>
@@ -186,7 +186,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               href={bespokeHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-ink transition hover:border-terracotta/50"
+              className="glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium text-ink transition hover:border-terracotta/50"
             >
               <span>Need custom tailoring? Request bespoke fit via WhatsApp →</span>
             </a>
@@ -194,21 +194,21 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
           {/* Craft specs */}
           <dl className="glass-panel mt-8 divide-y divide-linen rounded-2xl px-5 text-sm">
-            <div className="grid grid-cols-3 py-3.5">
+            <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-3">
               <dt className="font-medium text-muted">Fit</dt>
-              <dd className="col-span-2 text-ink">{product.fitNote}</dd>
+              <dd className="text-ink sm:col-span-2">{product.fitNote}</dd>
             </div>
-            <div className="grid grid-cols-3 py-3.5">
+            <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-3">
               <dt className="font-medium text-muted">Origin</dt>
-              <dd className="col-span-2 text-ink">{product.craftOrigin}</dd>
+              <dd className="text-ink sm:col-span-2">{product.craftOrigin}</dd>
             </div>
-            <div className="grid grid-cols-3 py-3.5">
+            <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-3">
               <dt className="font-medium text-muted">Fabric</dt>
-              <dd className="col-span-2 text-ink">{product.fabric}</dd>
+              <dd className="text-ink sm:col-span-2">{product.fabric}</dd>
             </div>
-            <div className="grid grid-cols-3 py-3.5">
+            <div className="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-3">
               <dt className="font-medium text-muted">Care</dt>
-              <dd className="col-span-2 text-ink">{product.care}</dd>
+              <dd className="text-ink sm:col-span-2">{product.care}</dd>
             </div>
           </dl>
         </div>

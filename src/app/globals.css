@@ -5,10 +5,10 @@
   --bg-ivory: #fbf8f3;
   --bg-sand: #f3ede2;
   --bg-card: #ffffff;
-  --bg-nav: rgba(251, 248, 243, 0.68);
-  --bg-overlay-card: rgba(251, 248, 243, 0.72);
+  --bg-nav: rgba(251, 248, 243, 0.72);
+  --bg-overlay-card: rgba(251, 248, 243, 0.78);
   --glass-bg: rgba(255, 252, 247, 0.58);
-  --glass-bg-strong: rgba(255, 252, 247, 0.76);
+  --glass-bg-strong: rgba(255, 252, 247, 0.82);
   --glass-border: rgba(255, 255, 255, 0.72);
   --glass-ring: rgba(24, 21, 18, 0.08);
   --glass-shadow: 0 12px 32px -14px rgba(24, 21, 18, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
@@ -34,10 +34,10 @@
     --bg-ivory: #100e0c;
     --bg-sand: #181512;
     --bg-card: #1d1915;
-    --bg-nav: rgba(16, 14, 12, 0.68);
-    --bg-overlay-card: rgba(24, 21, 18, 0.74);
-    --glass-bg: rgba(28, 24, 20, 0.56);
-    --glass-bg-strong: rgba(28, 24, 20, 0.78);
+    --bg-nav: rgba(16, 14, 12, 0.74);
+    --bg-overlay-card: rgba(24, 21, 18, 0.8);
+    --glass-bg: rgba(28, 24, 20, 0.58);
+    --glass-bg-strong: rgba(28, 24, 20, 0.84);
     --glass-border: rgba(255, 248, 238, 0.14);
     --glass-ring: rgba(255, 248, 238, 0.08);
     --glass-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 248, 238, 0.12);
@@ -63,10 +63,10 @@
   --bg-ivory: #100e0c;
   --bg-sand: #181512;
   --bg-card: #1d1915;
-  --bg-nav: rgba(16, 14, 12, 0.68);
-  --bg-overlay-card: rgba(24, 21, 18, 0.74);
-  --glass-bg: rgba(28, 24, 20, 0.56);
-  --glass-bg-strong: rgba(28, 24, 20, 0.78);
+  --bg-nav: rgba(16, 14, 12, 0.74);
+  --bg-overlay-card: rgba(24, 21, 18, 0.8);
+  --glass-bg: rgba(28, 24, 20, 0.58);
+  --glass-bg-strong: rgba(28, 24, 20, 0.84);
   --glass-border: rgba(255, 248, 238, 0.14);
   --glass-ring: rgba(255, 248, 238, 0.08);
   --glass-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 248, 238, 0.12);
@@ -111,6 +111,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -119,7 +121,14 @@ body {
   background-attachment: fixed;
   color: var(--ink-obsidian);
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
   transition: background-color 200ms ease, color 200ms ease;
+}
+
+@media (max-width: 1024px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 .font-display {
@@ -148,4 +157,13 @@ body {
   -webkit-backdrop-filter: blur(10px) saturate(130%);
   border: 1px solid var(--glass-border);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

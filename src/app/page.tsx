@@ -28,35 +28,35 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-linen bg-gradient-to-br from-[#161310] via-[#1c1814] to-[#1f2a44] text-[#FBF8F3]">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
-          <div className="flex flex-col justify-center px-4 py-14 sm:px-8 lg:col-span-5 lg:py-24">
+          <div className="flex flex-col justify-center px-4 py-10 sm:px-8 sm:py-14 lg:col-span-5 lg:py-24">
             <span className="inline-block w-fit rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9AF5B] backdrop-blur-md">
               Lagos • Harmattan &apos;26
             </span>
-            <h1 className="mt-6 font-display text-5xl leading-[1.02] font-semibold tracking-tight sm:text-6xl">
+            <h1 className="mt-5 font-display text-4xl leading-[1.04] font-semibold tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">
               Woven Heritage.
               <br />
               Modern Form.
             </h1>
-            <p className="mt-5 max-w-md text-sm leading-relaxed text-[#CFC6B8] sm:text-base">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#CFC6B8] sm:mt-5 sm:text-base">
               {BRAND.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3 sm:mt-8">
               <Link
                 href="/#shop"
-                className="rounded-full bg-[#B85D3B] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-lg shadow-[#B85D3B]/20 transition hover:bg-[#C59B4A] hover:text-[#181512]"
+                className="rounded-full bg-[#B85D3B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-lg shadow-[#B85D3B]/20 transition hover:bg-[#C59B4A] hover:text-[#181512] sm:px-7 sm:py-3.5"
               >
                 Shop Collection
               </Link>
               <Link
                 href="/lookbook"
-                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF8F3] backdrop-blur-md transition hover:border-white/50 hover:bg-white/15"
+                className="rounded-full border border-white/25 bg-white/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF8F3] backdrop-blur-md transition hover:border-white/50 hover:bg-white/15 sm:px-7 sm:py-3.5"
               >
                 View Lookbook
               </Link>
             </div>
           </div>
 
-          <div className="relative min-h-[400px] sm:min-h-[500px] lg:col-span-7 lg:min-h-[620px]">
+          <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[620px]">
             <Image
               src="/images/hero-atelier.jpg"
               alt="Afro Atelier Harmattan Drop wearing tailored indigo Aso-Oke jacket"
@@ -65,16 +65,16 @@ export default function HomePage() {
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#181512]/55 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#181512] lg:via-transparent lg:to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#181512]/65 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#181512] lg:via-transparent lg:to-transparent" />
 
             <Link
               href="/products/iseyin-cropped-aso-oke-jacket"
-              className="absolute bottom-5 right-5 hidden max-w-xs rounded-2xl border border-white/20 bg-[#181512]/65 p-4 text-[#FBF8F3] backdrop-blur-xl transition hover:border-[#D9AF5B]/60 sm:block"
+              className="absolute bottom-3 left-3 right-3 rounded-2xl border border-white/20 bg-[#181512]/65 p-3.5 text-[#FBF8F3] backdrop-blur-xl transition hover:border-[#D9AF5B]/60 sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-xs sm:p-4"
             >
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D9AF5B]">
                 Featured Silhouette
               </p>
-              <p className="mt-1 font-display text-lg font-semibold">
+              <p className="mt-0.5 font-display text-base font-semibold sm:mt-1 sm:text-lg">
                 Iseyin Cropped Aso-Oke Jacket
               </p>
               <p className="mt-0.5 text-xs text-[#CFC6B8]">

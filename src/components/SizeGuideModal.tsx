@@ -35,7 +35,7 @@ export function SizeGuideModal({
         onClick={onClose}
       />
 
-      <div className="glass-panel-strong relative z-10 w-full max-w-xl rounded-3xl p-6 text-ink sm:p-8">
+      <div className="glass-panel-strong relative z-10 max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-3xl p-5 text-ink sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">

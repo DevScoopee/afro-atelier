@@ -22,8 +22,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-linen bg-[#181512] text-[#FBF8F3]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-8 md:grid-cols-12">
-        <div className="md:col-span-4">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:grid-cols-2 sm:px-8 sm:py-14 lg:grid-cols-12">
+        <div className="lg:col-span-4">
           <p className="font-display text-2xl font-semibold tracking-[0.16em]">
             {BRAND.name}
           </p>
@@ -35,7 +35,7 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="md:col-span-2">
+        <div className="lg:col-span-2">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B4A]">
             Explore
           </h3>
@@ -63,7 +63,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="lg:col-span-3">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B4A]">
             Client Care &amp; Delivery
           </h3>
@@ -77,7 +77,7 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="md:col-span-3">
+        <div className="lg:col-span-3">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B4A]">
             Private Drop Alerts
           </h3>

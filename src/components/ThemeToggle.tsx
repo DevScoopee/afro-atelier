@@ -26,7 +26,7 @@ export function ThemeToggle() {
       onClick={handleCycle}
       aria-label={`${LABELS[theme]} (tap to switch to ${LABELS[nextMode]})`}
       title={`${LABELS[theme]} — tap for ${LABELS[nextMode]}`}
-      className="glass-pill group relative inline-flex h-9 w-9 items-center justify-center rounded-full text-ink transition hover:scale-105 hover:border-terracotta/50 cursor-pointer"
+      className="glass-pill group relative inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:scale-105 hover:border-terracotta/50 cursor-pointer"
     >
       {theme === "light" ? (
         <svg

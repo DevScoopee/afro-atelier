@@ -30,7 +30,7 @@ export function CartDrawer() {
         onClick={() => setCartOpen(false)}
       />
 
-      <aside className="glass-panel-strong relative z-10 flex h-full w-full max-w-md flex-col border-l text-ink">
+      <aside className="glass-panel-strong relative z-10 flex h-[100dvh] w-full max-w-md flex-col border-l text-ink">
         <div className="flex items-center justify-between border-b border-linen px-6 py-5">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-wide">Your Bag</h2>
@@ -148,7 +148,7 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-linen bg-card px-6 py-5">
+          <div className="border-t border-linen bg-card px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between text-sm">
               <span className="text-muted">Subtotal</span>
               <span className="text-lg font-semibold">{formatNgn(subtotalNgn)}</span>

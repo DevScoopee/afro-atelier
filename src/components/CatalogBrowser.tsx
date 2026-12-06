@@ -39,13 +39,13 @@ export function CatalogBrowser() {
   }, [activeCategory, search, sortBy, savedOnly, savedIds]);
 
   return (
-    <section id="shop" className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
-      <div className="flex flex-col gap-6 border-b border-linen pb-6 lg:flex-row lg:items-end lg:justify-between">
+    <section id="shop" className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-16">
+      <div className="flex flex-col gap-5 border-b border-linen pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
             Harmattan Drop &apos;26
           </p>
-          <h2 className="mt-1 font-display text-4xl font-semibold tracking-tight text-ink">
+          <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             The Collection
           </h2>
         </div>
@@ -56,14 +56,14 @@ export function CatalogBrowser() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Aso-Oke, Adire, linen..."
-            className="glass-pill w-full rounded-full px-4 py-2 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none sm:w-60"
+            className="glass-pill w-full rounded-full px-4 py-2.5 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none sm:w-60 sm:py-2"
           />
 
           <select
             aria-label="Sort collection"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="glass-pill rounded-full px-4 py-2 text-xs font-medium uppercase tracking-wider text-ink focus:border-ink focus:outline-none cursor-pointer"
+            className="glass-pill w-full rounded-full px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-ink focus:border-ink focus:outline-none cursor-pointer sm:w-auto sm:py-2"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>
@@ -72,8 +72,8 @@ export function CatalogBrowser() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
@@ -81,7 +81,7 @@ export function CatalogBrowser() {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.12em] uppercase transition cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition cursor-pointer sm:py-1.5 ${
                   active
                     ? "bg-btn text-btn-fg shadow-sm"
                     : "glass-pill text-muted hover:border-ink hover:text-ink"
@@ -97,7 +97,7 @@ export function CatalogBrowser() {
           type="button"
           onClick={() => setSavedOnly((v) => !v)}
           aria-pressed={savedOnly}
-          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.12em] uppercase transition cursor-pointer ${
+          className={`inline-flex w-fit items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium tracking-[0.12em] uppercase transition cursor-pointer sm:py-1.5 ${
             savedOnly
               ? "bg-terracotta text-white shadow-sm"
               : "glass-pill text-muted hover:text-ink"
