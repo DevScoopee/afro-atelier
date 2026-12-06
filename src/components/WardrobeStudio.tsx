@@ -19,6 +19,18 @@ import { GhostMannequin } from "./GhostMannequin";
 import { useCart } from "./CartContext";
 import { useToast } from "./ToastContext";
 
+const SLOT_TO_FIELD: Record<WardrobeSlotKey, keyof WardrobeSelection> = {
+  cap: "capSlug",
+  hijab: "hijabSlug",
+  sunglasses: "sunglassesSlug",
+  jewellery: "jewellerySlug",
+  outerwear: "outerwearSlug",
+  top: "topSlug",
+  bottom: "bottomSlug",
+  footwear: "footwearSlug",
+  bag: "bagSlug",
+};
+
 function validSlug(val: string | null): string | null {
   if (!val || val === "none") return null;
   return getProductBySlug(val)?.slug ?? null;
@@ -56,9 +68,12 @@ export function WardrobeStudio() {
     };
   }, [searchParams]);
 
-  const [selection, setSelection] = useState<WardrobeSelection>(initialSelection);
+  const [selection, setSelection] =
+    useState<WardrobeSelection>(initialSelection);
   const [activeTab, setActiveTab] = useState<WardrobeSlotKey>("top");
-  const [sizesByProduct, setSizesByProduct] = useState<Record<string, string>>({});
+  const [sizesByProduct, setSizesByProduct] = useState<Record<string, string>>(
+    {}
+  );
 
   const activeList = useMemo(
     () => resolveSelectionProducts(selection),
@@ -81,22 +96,16 @@ export function WardrobeStudio() {
   }
 
   function toggleSlotItem(slot: WardrobeSlotKey, slug: string) {
-    setSelection((prev) => {
-      const fieldMap: Record<WardrobeSlotKey, keyof WardrobeSelection> = {
-        cap: "capSlug",
-        hijab: "hijabSlug",
-        sunglasses: "sunglassesSlug",
-        jewellery: "jewellerySlug",
-        outerwear: "outerwearSlug",
-        top: "topSlug",
-        bottom: "bottomSlug",
-        footwear: "footwearSlug",
-        bag: "bagSlug",
-      };
-      const field = fieldMap[slot];
-      const nextVal = prev[field] === slug ? null : slug;
-      return { ...prev, [field]: nextVal };
-    });
+    const field = SLOT_TO_FIELD[slot];
+    setSelection((prev) => ({
+      ...prev,
+      [field]: prev[field] === slug ? null : slug,
+    }));
+  }
+
+  function clearSlot(slot: WardrobeSlotKey) {
+    const field = SLOT_TO_FIELD[slot];
+    setSelection((prev) => ({ ...prev, [field]: null }));
   }
 
   function removeProductFromMannequin(slug: string) {
@@ -115,13 +124,16 @@ export function WardrobeStudio() {
 
   function handleStyleMe() {
     const pick = (items: Product[], allowNull = true) => {
-      const pool = allowNull ? [null, ...items.map((i) => i.slug)] : items.map((i) => i.slug);
+      const pool = allowNull
+        ? [null, ...items.map((i) => i.slug)]
+        : items.map((i) => i.slug);
       return pool[Math.floor(Math.random() * pool.length)] ?? null;
     };
 
     const next: WardrobeSelection = {
       capSlug: pick(WARDROBE_SLOTS[3].items, true),
-      hijabSlug: Math.random() > 0.65 ? WARDROBE_SLOTS[4].items[0]?.slug ?? null : null,
+      hijabSlug:
+        Math.random() > 0.65 ? WARDROBE_SLOTS[4].items[0]?.slug ?? null : null,
       sunglassesSlug: pick(WARDROBE_SLOTS[5].items, true),
       jewellerySlug: pick(WARDROBE_SLOTS[6].items, true),
       outerwearSlug: pick(WARDROBE_SLOTS[1].items, true),
@@ -131,12 +143,12 @@ export function WardrobeStudio() {
       bagSlug: pick(WARDROBE_SLOTS[8].items, true),
     };
     setSelection(next);
-    showToast("Dressed the Ghost Mannequin in a fresh look.");
+    showToast("Styled the Couture Form in a fresh atelier look.");
   }
 
   function handleClear() {
     setSelection(EMPTY_SELECTION);
-    showToast("Cleared Ghost Mannequin.");
+    showToast("Cleared all pieces from the atelier form.");
   }
 
   async function handleShareFit() {
@@ -158,16 +170,16 @@ export function WardrobeStudio() {
     const shareUrl = `${window.location.origin}/wardrobe?${params.toString()}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
-      showToast("Fit link copied — share it anywhere.");
+      showToast("Look link copied — share your styling anywhere.");
     } catch {
       window.history.replaceState(null, "", `/wardrobe?${params.toString()}`);
-      showToast("Fit URL updated in your address bar.");
+      showToast("Look URL updated in your address bar.");
     }
   }
 
   function handleAddFullLook() {
     if (activeList.length === 0) {
-      showToast("Tap at least one piece onto the mannequin first.");
+      showToast("Pin at least one garment onto the dress form first.");
       return;
     }
     for (const product of activeList) {
@@ -183,18 +195,19 @@ export function WardrobeStudio() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12">
-      {/* Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-linen pb-5 md:flex-row md:items-end">
+      {/* Bespoke Editorial Header */}
+      <div className="flex flex-col justify-between gap-4 border-b border-linen pb-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
-            Ghost Mannequin Studio
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta">
+            Maison Fitting Suite · Lagos Atelier
           </p>
-          <h1 className="mt-1 font-display text-3xl font-semibold text-ink sm:text-5xl">
-            Style Your Wardrobe
+          <h1 className="mt-1 font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
+            Couture Styling Wardrobe
           </h1>
-          <p className="mt-1.5 max-w-xl text-sm text-muted">
-            Tap any cap, hijab, sunglasses, jewellery, garment, footwear, or bag below to wear it
-            live on the Ghost Mannequin—tap again to take it off.
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+            Select any pin directly on the dress form or browse the closet tray
+            to wear caps, silk hijabs, eyewear, hammered brass jewellery,
+            tailoring, footwear, and leather goods in real time.
           </p>
         </div>
 
@@ -204,67 +217,84 @@ export function WardrobeStudio() {
             onClick={handleStyleMe}
             className="glass-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-terracotta/60 cursor-pointer"
           >
-            ✦ Style Me
-          </button>
-          <button
-            type="button"
-            onClick={handleClear}
-            className="glass-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted transition hover:text-ink cursor-pointer"
-          >
-            Clear
+            ✦ Curate Look
           </button>
           <button
             type="button"
             onClick={handleShareFit}
             className="glass-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-terracotta/60 cursor-pointer"
           >
-            Share Fit
+            Share Look
+          </button>
+          <button
+            type="button"
+            onClick={handleClear}
+            className="glass-pill rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted transition hover:text-ink cursor-pointer"
+          >
+            Reset Form
           </button>
         </div>
       </div>
 
-      {/* Quick Curated Presets */}
-      <div className="no-scrollbar mt-4 flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
-        {CURATED_LOOKS.map((preset) => {
+      {/* Curated Editorial Look Presets */}
+      <div className="no-scrollbar mt-5 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+        <span className="shrink-0 pr-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">
+          Atelier Presets:
+        </span>
+        {CURATED_LOOKS.map((preset, idx) => {
           const isMatch =
             JSON.stringify(preset.selection) === JSON.stringify(selection);
+          const count = resolveSelectionProducts(preset.selection).length;
           return (
             <button
               key={preset.id}
               type="button"
               onClick={() => setSelection(preset.selection)}
-              className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition cursor-pointer ${
+              className={`shrink-0 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition cursor-pointer ${
                 isMatch
                   ? "bg-btn text-btn-fg shadow-sm"
                   : "glass-pill text-ink hover:border-terracotta/50"
               }`}
             >
-              {preset.name}
+              <span className="opacity-65">0{idx + 1}</span>
+              <span>{preset.name}</span>
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                  isMatch ? "bg-white/20" : "bg-sand text-muted"
+                }`}
+              >
+                {count}
+              </span>
             </button>
           );
         })}
       </div>
 
-      {/* Main Ghost Mannequin + Closet Grid */}
-      <div className="mt-6 grid gap-6 lg:grid-cols-12">
-        {/* Left/Top: Single Central Ghost Mannequin Stage */}
-        <section className="glass-panel flex flex-col justify-between rounded-3xl p-5 sm:p-7 lg:col-span-6">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta">
-              Live Fitting • {activeList.length}{" "}
-              {activeList.length === 1 ? "item" : "items"} worn
-            </span>
-            <span className="text-sm font-semibold text-ink">
+      {/* Main Split Fitting Room Stage */}
+      <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-start">
+        {/* Left: Couture Dress Form Mannequin Stage */}
+        <section className="glass-panel flex flex-col justify-between rounded-3xl p-4 sm:p-6 lg:col-span-6 lg:sticky lg:top-24">
+          <div className="mb-3 flex items-center justify-between gap-2 px-1">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-terracotta" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink">
+                Live Fitting · {activeList.length}{" "}
+                {activeList.length === 1 ? "piece" : "pieces"}
+              </span>
+            </div>
+            <span className="font-display text-lg font-semibold text-ink sm:text-xl">
               {formatNgn(totalPriceNgn)}
             </span>
           </div>
 
-          <div className="py-4">
-            <GhostMannequin selection={selection} />
-          </div>
+          <GhostMannequin
+            selection={selection}
+            activeSlot={activeTab}
+            onSelectSlot={setActiveTab}
+            onRemoveSlot={clearSlot}
+          />
 
-          <div>
-            {/* Removable Worn Chips */}
+          <div className="mt-4">
             {activeList.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {activeList.map((item) => (
@@ -276,26 +306,34 @@ export function WardrobeStudio() {
                     className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium text-ink transition hover:border-terracotta cursor-pointer"
                   >
                     <span>{item.name}</span>
-                    <span className="text-terracotta font-bold">×</span>
+                    <span className="font-bold text-terracotta">×</span>
                   </button>
                 ))}
               </div>
             )}
 
             <p className="mt-3 rounded-2xl border border-linen bg-sand/70 px-4 py-3 text-xs leading-relaxed text-body">
+              <span className="mr-1.5 font-semibold uppercase tracking-[0.14em] text-terracotta">
+                Stylist Note:
+              </span>
               {stylingNote}
             </p>
           </div>
         </section>
 
-        {/* Right/Bottom: Snapchat-Style Closet Tabs + Tap-to-Wear Cards */}
+        {/* Right: Snapchat-Style Closet Tabs + Size Allocation */}
         <aside className="flex flex-col gap-5 lg:col-span-6">
-          <div className="glass-panel rounded-3xl p-5 sm:p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
-              Closet Categories — Tap to Wear / Remove
-            </p>
+          <div className="glass-panel rounded-3xl p-4 sm:p-6">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                Atelier Closet — Tap to Wear or Remove
+              </p>
+              <span className="text-[11px] font-medium text-terracotta">
+                {activeSlotConfig.label}
+              </span>
+            </div>
 
-            {/* Scrollable Category Strip */}
+            {/* Category Selector Strip */}
             <div className="no-scrollbar mt-3 flex flex-nowrap gap-1.5 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
               {WARDROBE_SLOTS.map((slot) => {
                 const active = activeTab === slot.key;
@@ -310,109 +348,150 @@ export function WardrobeStudio() {
                     className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold tracking-wider uppercase transition cursor-pointer ${
                       active
                         ? "bg-btn text-btn-fg shadow-xs"
-                        : "bg-sand/80 text-muted hover:text-ink"
+                        : "bg-sand/85 text-muted hover:text-ink"
                     }`}
                   >
                     <span>{slot.label}</span>
                     {slotEquipped && (
-                      <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          active ? "bg-gold" : "bg-terracotta"
+                        }`}
+                      />
                     )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Tap-to-Wear Items Grid */}
+            {/* Garment Try-On Grid */}
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {activeSlotConfig.items.map((item) => {
                 const worn = equippedSet.has(item.slug);
                 return (
-                  <button
+                  <div
                     key={item.id}
-                    type="button"
-                    onClick={() => toggleSlotItem(activeTab, item.slug)}
-                    aria-pressed={worn}
-                    className={`group flex flex-col overflow-hidden rounded-2xl border text-left transition cursor-pointer ${
+                    className={`group relative flex flex-col overflow-hidden rounded-2xl border transition ${
                       worn
-                        ? "border-terracotta ring-2 ring-terracotta/30 bg-card"
-                        : "border-linen bg-card/70 hover:border-ink"
+                        ? "border-terracotta bg-card ring-2 ring-terracotta/30 shadow-sm"
+                        : "border-linen bg-card/75 hover:border-ink"
                     }`}
                   >
-                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-sand">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        sizes="(max-width: 640px) 44vw, 18vw"
-                        className="object-cover transition duration-300 group-hover:scale-105"
-                      />
-                      <span
-                        className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
-                          worn
-                            ? "bg-terracotta text-white"
-                            : "bg-[#181512]/65 text-white backdrop-blur-md"
-                        }`}
-                      >
-                        {worn ? "Wearing ✓" : "Tap to Try"}
-                      </span>
-                    </div>
-                    <div className="p-2.5">
-                      <p className="truncate font-display text-sm font-semibold text-ink">
-                        {item.name}
-                      </p>
-                      <p className="text-xs font-medium text-muted">
-                        {formatNgn(item.priceNgn)}
-                      </p>
-                    </div>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleSlotItem(activeTab, item.slug)}
+                      aria-pressed={worn}
+                      className="flex flex-1 flex-col text-left cursor-pointer"
+                    >
+                      <div className="relative aspect-[3/4] w-full overflow-hidden bg-sand">
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          sizes="(max-width: 640px) 44vw, 18vw"
+                          className="object-cover transition duration-300 group-hover:scale-105"
+                        />
+                        <span
+                          className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md ${
+                            worn
+                              ? "bg-terracotta text-white shadow-xs"
+                              : "bg-[#181512]/65 text-white"
+                          }`}
+                        >
+                          {worn ? "Pinned ✓" : "Wear"}
+                        </span>
+                      </div>
+                      <div className="p-2.5 pr-8">
+                        <p className="truncate font-display text-sm font-semibold text-ink">
+                          {item.name}
+                        </p>
+                        <p className="text-xs font-medium text-muted">
+                          {formatNgn(item.priceNgn)}
+                        </p>
+                      </div>
+                    </button>
+
+                    {/* Direct link to full product story */}
+                    <Link
+                      href={`/products/${item.slug}`}
+                      aria-label={`View full details for ${item.name}`}
+                      title="Open garment page"
+                      className="absolute bottom-2.5 right-2.5 flex h-6 w-6 items-center justify-center rounded-full border border-linen bg-sand/90 text-[11px] text-ink transition hover:border-terracotta hover:bg-terracotta hover:text-white"
+                    >
+                      ↗
+                    </Link>
+                  </div>
                 );
               })}
             </div>
           </div>
 
-          {/* Per-Item Size Picker + 1-Tap Bag Checkout */}
-          <div className="glass-panel rounded-3xl p-5 sm:p-6">
-            <h2 className="font-display text-2xl font-semibold text-ink">
-              Sizes &amp; Bag Summary
-            </h2>
+          {/* Look Sizing & Bag Allocation */}
+          <div className="glass-panel rounded-3xl p-4 sm:p-6">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="font-display text-2xl font-semibold text-ink">
+                Look Allocation &amp; Sizing
+              </h2>
+              <span className="text-xs font-medium text-muted">
+                {activeList.length} selected
+              </span>
+            </div>
 
             {activeList.length === 0 ? (
               <p className="mt-3 text-sm text-muted">
-                Tap pieces above to dress the Ghost Mannequin and pick your sizes here.
+                Tap pieces in the closet above or click any pin on the dress
+                form to assemble your outfit.
               </p>
             ) : (
               <ul className="mt-4 divide-y divide-linen">
                 {activeList.map((product) => {
                   const currentSize = getSizeFor(product);
                   return (
-                    <li key={product.id} className="py-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <Link
-                          href={`/products/${product.slug}`}
-                          className="truncate text-sm font-medium text-ink hover:text-terracotta"
-                        >
-                          {product.name}
-                        </Link>
-                        <span className="shrink-0 text-xs font-semibold text-ink">
-                          {formatNgn(product.priceNgn)}
-                        </span>
-                      </div>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {product.sizes.map((s) => (
-                          <button
-                            key={s.size}
-                            type="button"
-                            disabled={s.stock === 0}
-                            onClick={() => setSizeFor(product.id, s.size)}
-                            className={`min-h-7 min-w-8 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
-                              currentSize === s.size
-                                ? "bg-btn text-btn-fg"
-                                : "bg-sand text-ink hover:bg-linen"
-                            } disabled:opacity-40`}
+                    <li
+                      key={product.id}
+                      className="flex items-start gap-3 py-3"
+                    >
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="relative h-14 w-11 shrink-0 overflow-hidden rounded-xl border border-linen bg-sand"
+                      >
+                        <Image
+                          src={product.image}
+                          alt={product.name}
+                          fill
+                          sizes="48px"
+                          className="object-cover"
+                        />
+                      </Link>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <Link
+                            href={`/products/${product.slug}`}
+                            className="truncate text-sm font-medium text-ink hover:text-terracotta"
                           >
-                            {s.size}
-                          </button>
-                        ))}
+                            {product.name}
+                          </Link>
+                          <span className="shrink-0 text-xs font-semibold text-ink">
+                            {formatNgn(product.priceNgn)}
+                          </span>
+                        </div>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {product.sizes.map((s) => (
+                            <button
+                              key={s.size}
+                              type="button"
+                              disabled={s.stock === 0}
+                              onClick={() => setSizeFor(product.id, s.size)}
+                              className={`min-h-7 min-w-8 rounded-full px-3 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                                currentSize === s.size
+                                  ? "bg-btn text-btn-fg"
+                                  : "bg-sand text-ink hover:bg-linen"
+                              } disabled:opacity-40`}
+                            >
+                              {s.size}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </li>
                   );

@@ -1,346 +1,285 @@
 "use client";
 
-import type { WardrobeSelection } from "@/lib/wardrobe";
+import Image from "next/image";
+import { getProductBySlug, type Product } from "@/lib/catalog";
+import { formatNgn } from "@/lib/brand";
+import type { WardrobeSelection, WardrobeSlotKey } from "@/lib/wardrobe";
 
-export function GhostMannequin({ selection }: { selection: WardrobeSelection }) {
-  const hasCap = selection.capSlug === "iseyin-aso-oke-cap";
-  const hasHijab = selection.hijabSlug === "abeokuta-adire-silk-hijab";
-  const hasSunglasses = selection.sunglassesSlug === "ikoyi-brass-sunglasses";
-  const hasJewellery = selection.jewellerySlug === "kano-brass-collar-necklace";
-  const hasJacket = selection.outerwearSlug === "iseyin-cropped-aso-oke-jacket";
-  const hasBottom = selection.bottomSlug === "bogolanfini-pleated-set";
-  const hasLoafers = selection.footwearSlug === "benin-leather-loafers";
-  const hasBag = selection.bagSlug === "kano-loomed-weekender-tote";
+interface Props {
+  selection: WardrobeSelection;
+  activeSlot?: WardrobeSlotKey;
+  onSelectSlot?: (slot: WardrobeSlotKey) => void;
+  onRemoveSlot?: (slot: WardrobeSlotKey) => void;
+}
 
-  const topSlug = selection.topSlug;
-  const isAdireShirt = topSlug === "abeokuta-adire-camp-shirt";
-  const isLinenOvershirt = topSlug === "eko-raw-linen-agbada-overshirt";
-  const isKaftan = topSlug === "kumasi-draped-kaftan-tunic";
+interface AnatomicalZone {
+  slot: WardrobeSlotKey;
+  label: string;
+  pinX: number; // % in 0..100 across 3:4 image
+  pinY: number; // % in 0..100 vertically across 3:4 image
+  side: "left" | "right";
+  cardTopPct: number; // % from top of stage
+}
+
+const ANATOMICAL_ZONES: AnatomicalZone[] = [
+  // Left architectural rail (even vertical rhythm, no collisions even when all 9 slots equipped)
+  { slot: "cap", label: "Cap", pinX: 49.5, pinY: 11.5, side: "left", cardTopPct: 5 },
+  {
+    slot: "sunglasses",
+    label: "Eyewear",
+    pinX: 49.5,
+    pinY: 17.5,
+    side: "left",
+    cardTopPct: 23,
+  },
+  {
+    slot: "outerwear",
+    label: "Outerwear",
+    pinX: 42.5,
+    pinY: 31,
+    side: "left",
+    cardTopPct: 41,
+  },
+  {
+    slot: "bottom",
+    label: "Tailoring",
+    pinX: 45.5,
+    pinY: 49.5,
+    side: "left",
+    cardTopPct: 59,
+  },
+  {
+    slot: "footwear",
+    label: "Footwear",
+    pinX: 49,
+    pinY: 88.5,
+    side: "left",
+    cardTopPct: 77,
+  },
+  // Right architectural rail
+  { slot: "hijab", label: "Hijab", pinX: 52.5, pinY: 14, side: "right", cardTopPct: 8 },
+  {
+    slot: "jewellery",
+    label: "Jewellery",
+    pinX: 50.5,
+    pinY: 23.5,
+    side: "right",
+    cardTopPct: 28,
+  },
+  { slot: "top", label: "Top / Kaftan", pinX: 52, pinY: 38.5, side: "right", cardTopPct: 48 },
+  { slot: "bag", label: "Leather Bag", pinX: 58.5, pinY: 54.5, side: "right", cardTopPct: 68 },
+];
+
+function getSlotProduct(
+  selection: WardrobeSelection,
+  slot: WardrobeSlotKey
+): Product | null {
+  const slugMap: Record<WardrobeSlotKey, string | null> = {
+    cap: selection.capSlug,
+    hijab: selection.hijabSlug,
+    sunglasses: selection.sunglassesSlug,
+    jewellery: selection.jewellerySlug,
+    outerwear: selection.outerwearSlug,
+    top: selection.topSlug,
+    bottom: selection.bottomSlug,
+    footwear: selection.footwearSlug,
+    bag: selection.bagSlug,
+  };
+  const slug = slugMap[slot];
+  return slug ? getProductBySlug(slug) ?? null : null;
+}
+
+export function GhostMannequin({
+  selection,
+  activeSlot,
+  onSelectSlot,
+  onRemoveSlot,
+}: Props) {
+  const resolvedZones = ANATOMICAL_ZONES.map((zone) => ({
+    ...zone,
+    product: getSlotProduct(selection, zone.slot),
+  }));
+
+  const equippedCount = resolvedZones.filter((z) => z.product !== null).length;
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[360px] items-center justify-center">
-      {/* Soft Studio Spotlight Halo */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-8 top-6 bottom-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(197,155,74,0.16),transparent_70%)]"
-      />
+    <div
+      className="relative mx-auto w-full max-w-[490px] overflow-hidden rounded-[1.75rem] border border-linen bg-[#ebe3d5] shadow-md select-none dark:border-[#352d25] dark:bg-[#191512]"
+      role="region"
+      aria-label="Couture Ghost Mannequin Atelier Fitting Stage"
+    >
+      {/* 3:4 Full-Length Sculpted Couture Form Studio Photograph */}
+      <div className="relative aspect-[3/4] w-full">
+        <Image
+          src="/images/ghost-mannequin-base.jpg"
+          alt="Afro Atelier Couture Dress-Form Mannequin in Studio"
+          fill
+          priority
+          sizes="(max-width: 640px) 92vw, 490px"
+          className="object-cover object-center transition duration-500 dark:brightness-[0.88] dark:contrast-[1.05]"
+        />
 
-      <svg
-        viewBox="0 0 360 660"
-        role="img"
-        aria-label="Interactive Ghost Mannequin preview"
-        className="relative z-10 h-auto w-full max-h-[540px] drop-shadow-[0_18px_28px_rgba(24,21,18,0.14)]"
-      >
-        <defs>
-          {/* Ghost Mannequin Form Shading */}
-          <linearGradient id="gm-body" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" />
-            <stop offset="50%" stopColor="currentColor" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0.24" />
-          </linearGradient>
+        {/* Subtle warm editorial vignette & architectural framing */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#181512]/35 via-transparent to-[#181512]/12"
+        />
 
-          {/* Aso-Oke Indigo & Ivory Strip Pattern */}
-          <pattern id="gm-aso-oke" width="16" height="16" patternUnits="userSpaceOnUse">
-            <rect width="16" height="16" fill="#1f2a44" />
-            <rect x="0" y="0" width="3.5" height="16" fill="#f3eadb" opacity="0.88" />
-            <rect x="8" y="0" width="2" height="16" fill="#c59b4a" opacity="0.9" />
-            <line x1="0" y1="5" x2="16" y2="5" stroke="#131b2e" strokeWidth="0.8" opacity="0.45" />
-          </pattern>
+        {/* Hairline Atelier Corner Markers */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 border border-white/25 rounded-[1.25rem]"
+        />
 
-          {/* Adire Resist Pattern */}
-          <pattern id="gm-adire" width="26" height="26" patternUnits="userSpaceOnUse">
-            <rect width="26" height="26" fill="#1d2b47" />
-            <circle cx="13" cy="13" r="7.5" stroke="#f2e6d6" strokeWidth="1.4" strokeDasharray="3 2" opacity="0.82" />
-            <circle cx="13" cy="13" r="2.8" fill="#b85d3b" opacity="0.9" />
-            <path d="M0 0 L5 5 M21 21 L26 26 M26 0 L21 5 M5 21 L0 26" stroke="#d9af5b" strokeWidth="1" opacity="0.55" />
-          </pattern>
+        {/* Top Studio Stamp */}
+        <div className="pointer-events-none absolute inset-x-5 top-5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.22em] text-white/85 drop-shadow-xs">
+          <span>Atelier Form · No. 01</span>
+          <span>Lagos Fitting Room</span>
+        </div>
 
-          {/* Bogolanfini Mudcloth Pattern */}
-          <pattern id="gm-mudcloth" width="24" height="24" patternUnits="userSpaceOnUse">
-            <rect width="24" height="24" fill="#23201e" />
-            <path d="M0 6 L12 0 L24 6 M0 18 L12 12 L24 18" stroke="#c59b4a" strokeWidth="1.5" opacity="0.7" fill="none" />
-            <circle cx="12" cy="12" r="1.5" fill="#e6ddd0" opacity="0.65" />
-          </pattern>
+        {/* Hairline Brass Leader Stems connecting Anatomical Pins to Equipped Floating Pieces */}
+        <svg
+          viewBox="0 0 100 133.33"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {resolvedZones.map((z) => {
+            if (!z.product) return null;
+            const yPin = (z.pinY / 100) * 133.33;
+            const yCard = ((z.cardTopPct + 6) / 100) * 133.33;
+            const xCardEdge = z.side === "left" ? 26 : 74;
+            const xElbow =
+              z.side === "left"
+                ? Math.max(29, z.pinX - 8)
+                : Math.min(71, z.pinX + 8);
+            const pathD = `M ${z.pinX} ${yPin} L ${xElbow} ${yCard} L ${xCardEdge} ${yCard}`;
 
-          {/* Kente Trim Pattern */}
-          <pattern id="gm-kente" width="12" height="16" patternUnits="userSpaceOnUse">
-            <rect width="12" height="16" fill="#181512" />
-            <rect x="0" y="0" width="12" height="4" fill="#c59b4a" />
-            <rect x="0" y="6" width="12" height="3" fill="#b85d3b" />
-            <rect x="3" y="10" width="6" height="4" fill="#f3eadb" />
-          </pattern>
+            return (
+              <g key={`stem-${z.slot}`}>
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke="rgba(197, 155, 74, 0.9)"
+                  strokeWidth="0.34"
+                  strokeDasharray="1.1 0.8"
+                />
+                <circle
+                  cx={z.pinX}
+                  cy={yPin}
+                  r="1.15"
+                  fill="#b85d3b"
+                  stroke="#fbf8f3"
+                  strokeWidth="0.4"
+                />
+              </g>
+            );
+          })}
+        </svg>
 
-          <linearGradient id="gm-linen" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#efe7d8" />
-            <stop offset="100%" stopColor="#ddd0bc" />
-          </linearGradient>
+        {/* Interactive Anatomical Zone Pins (tap any pin on the dress form to focus that slot) */}
+        {resolvedZones.map((z) => {
+          const isEquipped = Boolean(z.product);
+          const isActive = activeSlot === z.slot;
 
-          <linearGradient id="gm-sienna" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#a85032" />
-            <stop offset="100%" stopColor="#7c361f" />
-          </linearGradient>
-
-          <linearGradient id="gm-leather" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#9c522a" />
-            <stop offset="100%" stopColor="#582812" />
-          </linearGradient>
-
-          <linearGradient id="gm-brass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#eed288" />
-            <stop offset="50%" stopColor="#c59b4a" />
-            <stop offset="100%" stopColor="#896422" />
-          </linearGradient>
-        </defs>
-
-        {/* Studio Floor Shadow */}
-        <ellipse cx="180" cy="634" rx="92" ry="12" fill="currentColor" opacity="0.14" />
-
-        {/* ============================================================
-            1. SCULPTED GHOST MANNEQUIN SILHOUETTE (BASE LAYER)
-           ============================================================ */}
-        <g className="text-ink">
-          {/* Head & Neck */}
-          <ellipse cx="180" cy="78" rx="28" ry="36" fill="url(#gm-body)" stroke="currentColor" strokeOpacity="0.18" />
-          <path d="M167 110 L167 138 L193 138 L193 110 Z" fill="url(#gm-body)" />
-
-          {/* Torso + Shoulders + Hips */}
-          <path
-            d="M166 135 L118 152 C106 157 100 170 98 186 L84 316 C83 324 91 328 97 322 L118 228 L124 334 L120 356 L240 356 L236 334 L242 228 L263 322 C269 328 277 324 276 316 L262 186 C260 170 254 157 242 152 L194 135 Z"
-            fill="url(#gm-body)"
-            stroke="currentColor"
-            strokeOpacity="0.16"
-          />
-
-          {/* Legs & Feet */}
-          <path
-            d="M124 356 L132 595 C132 608 144 622 158 622 C168 622 170 610 168 595 L176 392 L184 392 L192 595 C190 610 192 622 202 622 C216 622 228 608 228 595 L236 356 Z"
-            fill="url(#gm-body)"
-            stroke="currentColor"
-            strokeOpacity="0.16"
-          />
-        </g>
-
-        {/* ============================================================
-            2. TROUSERS / BOTTOM LAYER
-           ============================================================ */}
-        {hasBottom && (
-          <g>
-            <path
-              d="M122 332 L238 332 L248 588 L192 588 L180 398 L168 588 L112 588 Z"
-              fill="url(#gm-mudcloth)"
-              stroke="#141210"
-              strokeWidth="1.5"
+          return (
+            <button
+              key={`pin-${z.slot}`}
+              type="button"
+              onClick={() => onSelectSlot?.(z.slot)}
+              title={`${z.label}${z.product ? `: ${z.product.name}` : " — tap to choose"}`}
+              aria-label={`Select ${z.label} zone${z.product ? ` (currently wearing ${z.product.name})` : ""}`}
+              style={{ left: `${z.pinX}%`, top: `${z.pinY}%` }}
+              className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 cursor-pointer ${
+                isEquipped
+                  ? "h-3.5 w-3.5 bg-terracotta ring-2 ring-white/90 shadow-md hover:scale-125"
+                  : isActive
+                  ? "h-4 w-4 border-2 border-[#c59b4a] bg-[#fbf8f3]/80 ring-4 ring-[#c59b4a]/35 scale-110"
+                  : "h-2.5 w-2.5 border border-white/80 bg-[#181512]/35 backdrop-blur-xs hover:scale-150 hover:border-[#c59b4a] hover:bg-[#c59b4a]/75"
+              }`}
             />
-            {/* Waistband & Pleats */}
-            <rect x="122" y="330" width="116" height="14" rx="3" fill="#181512" stroke="#c59b4a" strokeWidth="0.8" />
-            <line x1="152" y1="348" x2="142" y2="584" stroke="#c59b4a" strokeWidth="1" opacity="0.4" />
-            <line x1="208" y1="348" x2="218" y2="584" stroke="#c59b4a" strokeWidth="1" opacity="0.4" />
-          </g>
-        )}
+          );
+        })}
 
-        {/* ============================================================
-            3. TOPS / SHIRTS / KAFTAN LAYER
-           ============================================================ */}
-        {isAdireShirt && (
-          <g>
-            <path
-              d="M164 134 L116 150 C102 156 96 170 92 212 L116 220 L122 198 L122 342 L238 342 L238 198 L244 220 L268 212 C264 170 258 156 244 150 L196 134 L180 166 Z"
-              fill="url(#gm-adire)"
-              stroke="#121c30"
-              strokeWidth="1.5"
-            />
-            {/* Open Camp Collar */}
-            <path d="M164 134 L180 172 L152 162 Z" fill="#f2e6d6" opacity="0.88" />
-            <path d="M196 134 L180 172 L208 162 Z" fill="#f2e6d6" opacity="0.88" />
-            <line x1="180" y1="172" x2="180" y2="342" stroke="#d9af5b" strokeWidth="1.2" opacity="0.65" />
-          </g>
-        )}
+        {/* Floating Real-Photography Garment Specimen Nodes anchored left & right */}
+        {resolvedZones.map((z) => {
+          if (!z.product) return null;
+          const product = z.product;
+          const isActive = activeSlot === z.slot;
 
-        {isLinenOvershirt && (
-          <g>
-            <path
-              d="M164 134 L114 150 C100 156 94 172 90 218 L116 226 L122 198 L120 344 L240 344 L238 198 L244 226 L270 218 C266 172 260 156 246 150 L196 134 L180 160 Z"
-              fill="url(#gm-linen)"
-              stroke="#b9a992"
-              strokeWidth="1.5"
-            />
-            {/* Bronze Agbada Neckline Embroidery */}
-            <path
-              d="M163 136 L180 198 L197 136"
-              fill="none"
-              stroke="url(#gm-brass)"
-              strokeWidth="4.5"
-              strokeLinejoin="round"
-            />
-            <path d="M170 152 L190 152 M173 166 L187 166" stroke="#b85d3b" strokeWidth="2" />
-          </g>
-        )}
+          return (
+            <div
+              key={`card-${z.slot}`}
+              style={{
+                top: `${z.cardTopPct}%`,
+                ...(z.side === "left" ? { left: "2.5%" } : { right: "2.5%" }),
+              }}
+              className={`group absolute z-10 w-[26.5%] max-w-[132px] transition-all duration-300 ${
+                isActive ? "scale-[1.03]" : ""
+              }`}
+            >
+              <div
+                className={`relative flex items-center gap-1.5 overflow-hidden rounded-xl border p-1 shadow-lg backdrop-blur-md transition sm:gap-2 sm:rounded-2xl sm:p-1.5 ${
+                  isActive
+                    ? "border-terracotta bg-[#fbf8f3]/92 ring-2 ring-terracotta/30 dark:bg-[#1d1915]/92"
+                    : "border-white/70 bg-[#fbf8f3]/85 hover:border-terracotta/70 dark:border-white/15 dark:bg-[#1d1915]/88"
+                }`}
+              >
+                {/* Click thumbnail to focus category in closet tray */}
+                <button
+                  type="button"
+                  onClick={() => onSelectSlot?.(z.slot)}
+                  className="flex min-w-0 flex-1 items-center gap-1.5 text-left cursor-pointer sm:gap-2"
+                  title={`${z.label}: ${product.name}`}
+                >
+                  <div className="relative h-9 w-7 shrink-0 overflow-hidden rounded-lg bg-sand sm:h-12 sm:w-9 sm:rounded-xl">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[8px] font-semibold uppercase tracking-[0.14em] text-terracotta sm:text-[9px]">
+                      {z.label}
+                    </p>
+                    <p className="truncate font-display text-[11px] font-semibold leading-tight text-ink sm:text-xs">
+                      {product.name}
+                    </p>
+                    <p className="hidden truncate text-[9px] text-muted sm:block">
+                      {formatNgn(product.priceNgn)}
+                    </p>
+                  </div>
+                </button>
 
-        {isKaftan && (
-          <g>
-            <path
-              d="M163 134 L112 152 L106 235 L120 235 L108 498 C154 514 206 514 252 498 L240 235 L254 235 L248 152 L197 134 L180 158 Z"
-              fill="url(#gm-sienna)"
-              stroke="#5c2412"
-              strokeWidth="1.5"
-            />
-            {/* Kente Center Placket Trim */}
-            <rect x="171" y="156" width="18" height="350" rx="2" fill="url(#gm-kente)" />
-          </g>
-        )}
+                {/* Quick unequip button */}
+                {onRemoveSlot && (
+                  <button
+                    type="button"
+                    onClick={() => onRemoveSlot(z.slot)}
+                    aria-label={`Remove ${product.name}`}
+                    title={`Take off ${product.name}`}
+                    className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-sand/90 text-[10px] font-bold text-ink transition hover:bg-terracotta hover:text-white cursor-pointer sm:h-5 sm:w-5"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
 
-        {/* ============================================================
-            4. OUTERWEAR LAYER (OVER TOPS, WITH OPEN LAPELS)
-           ============================================================ */}
-        {hasJacket && (
-          <g>
-            {/* Left & Right Jacket Panels + Sleeves */}
-            <path
-              d="M160 133 L112 148 C98 154 92 168 88 188 L76 310 L102 315 L118 205 L118 322 L173 322 L173 165 Z"
-              fill="url(#gm-aso-oke)"
-              stroke="#121a2d"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M200 133 L248 148 C262 154 268 168 272 188 L284 310 L258 315 L242 205 L242 322 L187 322 L187 165 Z"
-              fill="url(#gm-aso-oke)"
-              stroke="#121a2d"
-              strokeWidth="1.5"
-            />
-            {/* Collar / Lapels */}
-            <path d="M160 133 L173 176 L154 176 Z" fill="#172036" stroke="#c59b4a" strokeWidth="1" />
-            <path d="M200 133 L187 176 L206 176 Z" fill="#172036" stroke="#c59b4a" strokeWidth="1" />
-            {/* Welt Pockets */}
-            <line x1="128" y1="274" x2="158" y2="274" stroke="#c59b4a" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="202" y1="274" x2="232" y2="274" stroke="#c59b4a" strokeWidth="2.5" strokeLinecap="round" />
-          </g>
-        )}
-
-        {/* ============================================================
-            5. HIJAB DRAPE LAYER (HEAD + NECK + CHEST)
-           ============================================================ */}
-        {hasHijab && (
-          <g>
-            <path
-              d="M144 84 C144 46 160 36 180 36 C200 36 216 46 216 84 L232 178 C214 196 196 204 180 204 C164 204 146 196 128 178 Z"
-              fill="url(#gm-adire)"
-              stroke="#121b30"
-              strokeWidth="1.4"
-            />
-            {/* Clean Face Window */}
-            <ellipse cx="180" cy="78" rx="20" ry="27" fill="#dfd3c2" opacity="0.88" />
-            <path d="M152 132 C170 156 198 164 222 176" stroke="#d9af5b" strokeWidth="1.4" opacity="0.6" fill="none" />
-          </g>
-        )}
-
-        {/* ============================================================
-            6. JEWELLERY LAYER (BRASS & BEAD COLLAR)
-           ============================================================ */}
-        {hasJewellery && (
-          <g>
-            <path d="M154 134 C168 158 192 158 206 134" stroke="#8b4227" strokeWidth="2.2" fill="none" />
-            <circle cx="162" cy="144" r="3.5" fill="#b85d3b" />
-            <circle cx="171" cy="149" r="3.8" fill="url(#gm-brass)" />
-            <circle cx="180" cy="151" r="4.2" fill="#b85d3b" />
-            <circle cx="189" cy="149" r="3.8" fill="url(#gm-brass)" />
-            <circle cx="198" cy="144" r="3.5" fill="#b85d3b" />
-            <path d="M148 142 C164 178 196 178 212 142" stroke="url(#gm-brass)" strokeWidth="1.8" fill="none" />
-            <circle cx="166" cy="166" r="5" fill="url(#gm-brass)" stroke="#7a571c" strokeWidth="0.8" />
-            <circle cx="180" cy="172" r="7" fill="url(#gm-brass)" stroke="#7a571c" strokeWidth="0.8" />
-            <circle cx="180" cy="172" r="2.8" fill="#b85d3b" />
-            <circle cx="194" cy="166" r="5" fill="url(#gm-brass)" stroke="#7a571c" strokeWidth="0.8" />
-          </g>
-        )}
-
-        {/* ============================================================
-            7. CAP LAYER (ON HEAD CROWN)
-           ============================================================ */}
-        {hasCap && (
-          <g>
-            <path
-              d="M148 62 C148 34 162 24 180 24 C198 24 212 34 212 62 Z"
-              fill="url(#gm-aso-oke)"
-              stroke="#141c2e"
-              strokeWidth="1.4"
-            />
-            <circle cx="180" cy="24" r="3" fill="#c59b4a" />
-            <path
-              d="M148 61 C166 55 198 55 218 62 C226 66 222 72 204 70 C182 68 160 70 148 66 Z"
-              fill="#172036"
-              stroke="#c59b4a"
-              strokeWidth="1.2"
-            />
-          </g>
-        )}
-
-        {/* ============================================================
-            8. SUNGLASSES LAYER (ON FACE)
-           ============================================================ */}
-        {hasSunglasses && (
-          <g>
-            <rect x="155" y="67" width="21" height="14" rx="4.5" fill="#211812" stroke="#c59b4a" strokeWidth="1.8" />
-            <rect x="184" y="67" width="21" height="14" rx="4.5" fill="#211812" stroke="#c59b4a" strokeWidth="1.8" />
-            <path d="M176 72 L184 72" stroke="#c59b4a" strokeWidth="2.2" />
-            <path d="M158 70 L165 69 L161 78 L157 78 Z" fill="#ffffff" opacity="0.22" />
-            <path d="M187 70 L194 69 L190 78 L186 78 Z" fill="#ffffff" opacity="0.22" />
-          </g>
-        )}
-
-        {/* ============================================================
-            9. FOOTWEAR LAYER (BENIN LEATHER LOAFERS)
-           ============================================================ */}
-        {hasLoafers && (
-          <g>
-            {/* Left Loafer */}
-            <path
-              d="M132 595 C132 586 150 584 166 592 L170 618 C170 624 156 628 134 624 C122 621 122 606 132 595 Z"
-              fill="url(#gm-leather)"
-              stroke="#3b1a0b"
-              strokeWidth="1.2"
-            />
-            <rect x="134" y="596" width="28" height="7" rx="2" fill="url(#gm-aso-oke)" />
-            {/* Right Loafer */}
-            <path
-              d="M228 595 C228 586 210 584 194 592 L190 618 C190 624 204 628 226 624 C238 621 238 606 228 595 Z"
-              fill="url(#gm-leather)"
-              stroke="#3b1a0b"
-              strokeWidth="1.2"
-            />
-            <rect x="198" y="596" width="28" height="7" rx="2" fill="url(#gm-aso-oke)" />
-          </g>
-        )}
-
-        {/* ============================================================
-            10. BAG / CARRY LAYER (HELD AT RIGHT HAND)
-           ============================================================ */}
-        {hasBag && (
-          <g>
-            {/* Cognac Leather Handles */}
-            <path
-              d="M72 320 C72 300 94 300 94 320"
-              fill="none"
-              stroke="url(#gm-leather)"
-              strokeWidth="3.2"
-            />
-            {/* Waxed Charcoal Canvas Body */}
-            <rect
-              x="54"
-              y="320"
-              width="58"
-              height="66"
-              rx="6"
-              fill="#262321"
-              stroke="#4d3b2c"
-              strokeWidth="1.4"
-            />
-            {/* Woven Aso-Oke Inset Panel */}
-            <rect x="65" y="334" width="36" height="38" rx="3" fill="url(#gm-aso-oke)" stroke="#c59b4a" strokeWidth="1" />
-            {/* Vertical Leather Straps */}
-            <rect x="68" y="320" width="5" height="66" fill="url(#gm-leather)" />
-            <rect x="93" y="320" width="5" height="66" fill="url(#gm-leather)" />
-          </g>
-        )}
-      </svg>
+        {/* Bottom Studio Caption Pill when empty vs active */}
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 flex justify-center">
+          <div className="rounded-full border border-white/30 bg-[#181512]/55 px-3.5 py-1 text-[10px] font-medium tracking-[0.14em] text-white/95 backdrop-blur-md">
+            {equippedCount === 0
+              ? "TAP GARMENTS IN THE CLOSET TO DRESS THE FORM"
+              : `${equippedCount} ${equippedCount === 1 ? "PIECE" : "PIECES"} PINNED ON FORM`}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
