@@ -18,19 +18,19 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
-      <div className="mb-8 text-xs uppercase tracking-[0.14em] text-[#655D54]">
-        <Link href="/" className="hover:text-[#181512]">
+      <div className="mb-8 text-xs uppercase tracking-[0.14em] text-muted">
+        <Link href="/" className="hover:text-ink">
           Home
         </Link>{" "}
         /{" "}
-        <Link href="/#shop" className="hover:text-[#181512]">
+        <Link href="/#shop" className="hover:text-ink">
           {product.category}
         </Link>{" "}
-        / <span className="text-[#181512]">{product.name}</span>
+        / <span className="text-ink">{product.name}</span>
       </div>
 
       <div className="grid gap-10 lg:grid-cols-12">
-        <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#F3EDE2] lg:col-span-6">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-sand lg:col-span-6">
           <Image
             src={product.image}
             alt={product.name}
@@ -47,34 +47,34 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </div>
 
         <div className="flex flex-col justify-center lg:col-span-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B85D3B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
             {product.collection}
           </p>
-          <h1 className="mt-2 font-display text-4xl font-semibold text-[#181512] sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
             {product.name}
           </h1>
-          <p className="mt-2 text-base text-[#655D54]">{product.subtitle}</p>
+          <p className="mt-2 text-base text-muted">{product.subtitle}</p>
 
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="text-2xl font-semibold text-[#181512]">
+            <span className="text-2xl font-semibold text-ink">
               {formatNgn(product.priceNgn)}
             </span>
             {product.compareAtNgn && (
-              <span className="text-base text-[#655D54] line-through">
+              <span className="text-base text-muted line-through">
                 {formatNgn(product.compareAtNgn)}
               </span>
             )}
           </div>
 
-          <p className="mt-6 text-sm leading-relaxed text-[#3B342D]">
+          <p className="mt-6 text-sm leading-relaxed text-body">
             {product.description}
           </p>
 
           {/* Size selector */}
           <div className="mt-8">
             <div className="flex items-center justify-between text-xs uppercase tracking-[0.14em]">
-              <span className="font-semibold text-[#181512]">Select Size</span>
-              <span className="text-[#655D54]">
+              <span className="font-semibold text-ink">Select Size</span>
+              <span className="text-muted">
                 {selectedStock > 0 ? `${selectedStock} in atelier stock` : "Sold out"}
               </span>
             </div>
@@ -90,8 +90,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
                   }}
                   className={`min-w-14 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition cursor-pointer ${
                     selectedSize === s.size
-                      ? "bg-[#181512] text-[#FBF8F3]"
-                      : "border border-[#E6DDD0] bg-white text-[#181512] hover:border-[#181512]"
+                      ? "bg-btn text-btn-fg"
+                      : "border border-linen bg-card text-ink hover:border-ink"
                   } disabled:opacity-40`}
                 >
                   {s.size}
@@ -102,11 +102,11 @@ export function ProductDetailClient({ product }: { product: Product }) {
 
           {/* Quantity + Add */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <div className="inline-flex items-center rounded-full border border-[#E6DDD0] bg-white px-2 py-1">
+            <div className="inline-flex items-center rounded-full border border-linen bg-card px-2 py-1">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="px-3 py-1.5 text-sm font-semibold hover:text-[#B85D3B] cursor-pointer"
+                className="px-3 py-1.5 text-sm font-semibold hover:text-terracotta cursor-pointer"
               >
                 −
               </button>
@@ -114,7 +114,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(selectedStock || 1, q + 1))}
-                className="px-3 py-1.5 text-sm font-semibold hover:text-[#B85D3B] cursor-pointer"
+                className="px-3 py-1.5 text-sm font-semibold hover:text-terracotta cursor-pointer"
               >
                 +
               </button>
@@ -124,25 +124,25 @@ export function ProductDetailClient({ product }: { product: Product }) {
               type="button"
               disabled={selectedStock === 0}
               onClick={() => addItem(product, selectedSize, quantity)}
-              className="flex-1 rounded-full bg-[#B85D3B] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#181512] disabled:opacity-40 cursor-pointer"
+              className="flex-1 rounded-full bg-terracotta px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-btn hover:text-btn-fg disabled:opacity-40 cursor-pointer"
             >
               Add to Bag — {formatNgn(product.priceNgn * quantity)}
             </button>
           </div>
 
           {/* Craft specs */}
-          <dl className="mt-10 divide-y divide-[#E6DDD0] border-y border-[#E6DDD0] text-sm">
+          <dl className="mt-10 divide-y divide-linen border-y border-linen text-sm">
             <div className="grid grid-cols-3 py-3.5">
-              <dt className="font-medium text-[#655D54]">Origin</dt>
-              <dd className="col-span-2 text-[#181512]">{product.craftOrigin}</dd>
+              <dt className="font-medium text-muted">Origin</dt>
+              <dd className="col-span-2 text-ink">{product.craftOrigin}</dd>
             </div>
             <div className="grid grid-cols-3 py-3.5">
-              <dt className="font-medium text-[#655D54]">Fabric</dt>
-              <dd className="col-span-2 text-[#181512]">{product.fabric}</dd>
+              <dt className="font-medium text-muted">Fabric</dt>
+              <dd className="col-span-2 text-ink">{product.fabric}</dd>
             </div>
             <div className="grid grid-cols-3 py-3.5">
-              <dt className="font-medium text-[#655D54]">Care</dt>
-              <dd className="col-span-2 text-[#181512]">{product.care}</dd>
+              <dt className="font-medium text-muted">Care</dt>
+              <dd className="col-span-2 text-ink">{product.care}</dd>
             </div>
           </dl>
         </div>

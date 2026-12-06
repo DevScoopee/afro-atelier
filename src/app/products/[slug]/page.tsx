@@ -25,8 +25,8 @@ export default async function ProductPage({
     <div>
       <ProductDetailClient product={product} />
 
-      <section className="mx-auto max-w-7xl border-t border-[#E6DDD0] px-4 py-14 sm:px-8">
-        <h2 className="font-display text-3xl font-semibold text-[#181512]">
+      <section className="mx-auto max-w-7xl border-t border-linen px-4 py-14 sm:px-8">
+        <h2 className="font-display text-3xl font-semibold text-ink">
           Pair With
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -3,7 +3,7 @@ import { BRAND } from "@/lib/brand";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#E6DDD0] bg-[#181512] text-[#FBF8F3]">
+    <footer className="border-t border-linen bg-[#181512] text-[#FBF8F3]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-8 md:grid-cols-3">
         <div>
           <p className="font-display text-2xl font-semibold tracking-[0.16em]">

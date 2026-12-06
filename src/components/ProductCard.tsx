@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-[#F3EDE2]">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-sand">
         <Link href={`/products/${product.slug}`} className="block h-full w-full">
           <Image
             src={product.image}
@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
         )}
 
-        <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-lg border border-[#E6DDD0]/80 bg-[#FBF8F3]/95 p-2.5 opacity-0 shadow-lg backdrop-blur-sm transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="absolute inset-x-3 bottom-3 translate-y-2 rounded-lg border border-linen bg-[var(--bg-overlay-card)] p-2.5 opacity-0 shadow-lg backdrop-blur-sm transition duration-200 group-hover:translate-y-0 group-hover:opacity-100">
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1">
               {product.sizes.map((s) => (
@@ -42,8 +42,8 @@ export function ProductCard({ product }: { product: Product }) {
                   onClick={() => setSelectedSize(s.size)}
                   className={`rounded px-2 py-0.5 text-[11px] font-medium transition cursor-pointer ${
                     selectedSize === s.size
-                      ? "bg-[#181512] text-[#FBF8F3]"
-                      : "bg-[#F3EDE2] text-[#181512] hover:bg-[#E6DDD0]"
+                      ? "bg-btn text-btn-fg"
+                      : "bg-sand text-ink hover:bg-linen"
                   } disabled:opacity-40`}
                 >
                   {s.size}
@@ -53,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
             <button
               type="button"
               onClick={() => addItem(product, selectedSize, 1)}
-              className="shrink-0 rounded-full bg-[#B85D3B] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white transition hover:bg-[#181512] cursor-pointer"
+              className="shrink-0 rounded-full bg-terracotta px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white transition hover:bg-btn hover:text-btn-fg cursor-pointer"
             >
               + Add
             </button>
@@ -63,23 +63,23 @@ export function ProductCard({ product }: { product: Product }) {
 
       <div className="mt-3.5 flex items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#655D54]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
             {product.category}
           </p>
           <Link
             href={`/products/${product.slug}`}
-            className="mt-0.5 block font-display text-xl font-semibold text-[#181512] hover:text-[#B85D3B]"
+            className="mt-0.5 block font-display text-xl font-semibold text-ink hover:text-terracotta"
           >
             {product.name}
           </Link>
-          <p className="mt-0.5 text-xs text-[#655D54]">{product.subtitle}</p>
+          <p className="mt-0.5 text-xs text-muted">{product.subtitle}</p>
         </div>
-        <div className="text-right shrink-0">
-          <p className="text-sm font-semibold text-[#181512]">
+        <div className="shrink-0 text-right">
+          <p className="text-sm font-semibold text-ink">
             {formatNgn(product.priceNgn)}
           </p>
           {product.compareAtNgn && (
-            <p className="text-xs text-[#655D54] line-through">
+            <p className="text-xs text-muted line-through">
               {formatNgn(product.compareAtNgn)}
             </p>
           )}

@@ -1,19 +1,80 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --bg-ivory: #fbf8f3;
   --bg-sand: #f3ede2;
+  --bg-card: #ffffff;
+  --bg-nav: rgba(251, 248, 243, 0.92);
+  --bg-overlay-card: rgba(251, 248, 243, 0.95);
   --ink-obsidian: #181512;
+  --ink-body: #3b342d;
   --ink-muted: #655d54;
+  --border-linen: #e6ddd0;
   --accent-terracotta: #b85d3b;
   --accent-indigo: #1f2a44;
   --accent-gold: #c59b4a;
-  --border-linen: #e6ddd0;
+  --btn-primary-bg: #181512;
+  --btn-primary-fg: #fbf8f3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg-ivory: #110f0d;
+    --bg-sand: #1a1714;
+    --bg-card: #1f1b17;
+    --bg-nav: rgba(17, 15, 13, 0.92);
+    --bg-overlay-card: rgba(26, 23, 20, 0.94);
+    --ink-obsidian: #f5efe6;
+    --ink-body: #d6cec2;
+    --ink-muted: #a79e92;
+    --border-linen: #2e2822;
+    --accent-terracotta: #d16e49;
+    --accent-indigo: #182136;
+    --accent-gold: #d9af5b;
+    --btn-primary-bg: #f5efe6;
+    --btn-primary-fg: #110f0d;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-ivory: #110f0d;
+  --bg-sand: #1a1714;
+  --bg-card: #1f1b17;
+  --bg-nav: rgba(17, 15, 13, 0.92);
+  --bg-overlay-card: rgba(26, 23, 20, 0.94);
+  --ink-obsidian: #f5efe6;
+  --ink-body: #d6cec2;
+  --ink-muted: #a79e92;
+  --border-linen: #2e2822;
+  --accent-terracotta: #d16e49;
+  --accent-indigo: #182136;
+  --accent-gold: #d9af5b;
+  --btn-primary-bg: #f5efe6;
+  --btn-primary-fg: #110f0d;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--bg-ivory);
   --color-foreground: var(--ink-obsidian);
+  --color-ivory: var(--bg-ivory);
+  --color-sand: var(--bg-sand);
+  --color-card: var(--bg-card);
+  --color-ink: var(--ink-obsidian);
+  --color-body: var(--ink-body);
+  --color-muted: var(--ink-muted);
+  --color-linen: var(--border-linen);
+  --color-terracotta: var(--accent-terracotta);
+  --color-indigo: var(--accent-indigo);
+  --color-gold: var(--accent-gold);
+  --color-btn: var(--btn-primary-bg);
+  --color-btn-fg: var(--btn-primary-fg);
   --font-sans: var(--font-jakarta);
   --font-serif: var(--font-cormorant);
 }
@@ -26,6 +87,7 @@ body {
   background: var(--bg-ivory);
   color: var(--ink-obsidian);
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .font-display {

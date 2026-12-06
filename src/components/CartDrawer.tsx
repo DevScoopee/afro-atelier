@@ -26,36 +26,36 @@ export function CartDrawer() {
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-black/45 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
         onClick={() => setCartOpen(false)}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FBF8F3] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#E6DDD0] px-6 py-5">
+      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-ivory text-ink shadow-2xl">
+        <div className="flex items-center justify-between border-b border-linen px-6 py-5">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-wide">Your Bag</h2>
-            <p className="text-xs text-[#655D54]">
+            <p className="text-xs text-muted">
               Hand-crafted pieces reserved in small batches
             </p>
           </div>
           <button
             type="button"
             onClick={() => setCartOpen(false)}
-            className="rounded-full border border-[#E6DDD0] px-3 py-1 text-xs uppercase tracking-widest text-[#655D54] hover:border-[#181512] hover:text-[#181512] cursor-pointer"
+            className="rounded-full border border-linen px-3 py-1 text-xs uppercase tracking-widest text-muted hover:border-ink hover:text-ink cursor-pointer"
           >
             Close
           </button>
         </div>
 
-        <div className="border-b border-[#E6DDD0] bg-[#F3EDE2]/70 px-6 py-3">
-          <p className="text-xs text-[#181512]">
+        <div className="border-b border-linen bg-sand/70 px-6 py-3">
+          <p className="text-xs text-ink">
             {remainingForFree === 0
               ? "You unlocked complimentary delivery across Nigeria."
               : `Add ${formatNgn(remainingForFree)} more for complimentary delivery.`}
           </p>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E6DDD0]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-linen">
             <div
-              className="h-full bg-[#B85D3B] transition-all duration-300"
+              className="h-full bg-terracotta transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -64,26 +64,26 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <p className="font-display text-2xl text-[#181512]">Your bag is empty</p>
-              <p className="mt-2 max-w-xs text-sm text-[#655D54]">
+              <p className="font-display text-2xl text-ink">Your bag is empty</p>
+              <p className="mt-2 max-w-xs text-sm text-muted">
                 Explore our Aso-Oke outerwear, hand-dyed Adire shirts, and woven accessories.
               </p>
               <button
                 type="button"
                 onClick={() => setCartOpen(false)}
-                className="mt-6 rounded-full bg-[#181512] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#FBF8F3] cursor-pointer"
+                className="mt-6 rounded-full bg-btn px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-btn-fg cursor-pointer"
               >
                 Continue Shopping
               </button>
             </div>
           ) : (
-            <ul className="divide-y divide-[#E6DDD0]">
+            <ul className="divide-y divide-linen">
               {items.map((item) => (
                 <li key={`${item.productId}-${item.size}`} className="flex gap-4 py-4">
                   <Link
                     href={`/products/${item.slug}`}
                     onClick={() => setCartOpen(false)}
-                    className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md bg-[#F3EDE2]"
+                    className="relative h-24 w-20 shrink-0 overflow-hidden rounded-md bg-sand"
                   >
                     <Image
                       src={item.image}
@@ -99,29 +99,29 @@ export function CartDrawer() {
                         <Link
                           href={`/products/${item.slug}`}
                           onClick={() => setCartOpen(false)}
-                          className="text-sm font-medium text-[#181512] hover:underline"
+                          className="text-sm font-medium text-ink hover:underline"
                         >
                           {item.name}
                         </Link>
-                        <p className="mt-0.5 text-xs text-[#655D54]">Size: {item.size}</p>
+                        <p className="mt-0.5 text-xs text-muted">Size: {item.size}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => removeItem(item.productId, item.size)}
-                        className="text-xs text-[#655D54] hover:text-[#B85D3B] cursor-pointer"
+                        className="text-xs text-muted hover:text-terracotta cursor-pointer"
                       >
                         Remove
                       </button>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
-                      <div className="inline-flex items-center rounded-full border border-[#E6DDD0] bg-white">
+                      <div className="inline-flex items-center rounded-full border border-linen bg-card">
                         <button
                           type="button"
                           onClick={() =>
                             updateQuantity(item.productId, item.size, item.quantity - 1)
                           }
-                          className="px-2.5 py-1 text-xs font-semibold hover:text-[#B85D3B] cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold hover:text-terracotta cursor-pointer"
                         >
                           −
                         </button>
@@ -131,7 +131,7 @@ export function CartDrawer() {
                           onClick={() =>
                             updateQuantity(item.productId, item.size, item.quantity + 1)
                           }
-                          className="px-2.5 py-1 text-xs font-semibold hover:text-[#B85D3B] cursor-pointer"
+                          className="px-2.5 py-1 text-xs font-semibold hover:text-terracotta cursor-pointer"
                         >
                           +
                         </button>
@@ -148,18 +148,18 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="border-t border-[#E6DDD0] bg-white px-6 py-5">
+          <div className="border-t border-linen bg-card px-6 py-5">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[#655D54]">Subtotal</span>
+              <span className="text-muted">Subtotal</span>
               <span className="text-lg font-semibold">{formatNgn(subtotalNgn)}</span>
             </div>
-            <p className="mt-1 text-xs text-[#655D54]">
+            <p className="mt-1 text-xs text-muted">
               Shipping calculated at checkout (Lagos ₦4,500 • Nationwide ₦7,500).
             </p>
             <Link
               href="/checkout"
               onClick={() => setCartOpen(false)}
-              className="mt-4 block w-full rounded-full bg-[#181512] py-3.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF8F3] transition hover:bg-[#B85D3B]"
+              className="mt-4 block w-full rounded-full bg-btn py-3.5 text-center text-xs font-semibold uppercase tracking-[0.16em] text-btn-fg transition hover:bg-terracotta hover:text-white"
             >
               Proceed to Paystack Checkout
             </Link>

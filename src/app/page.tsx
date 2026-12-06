@@ -25,7 +25,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[#E6DDD0] bg-[#181512] text-[#FBF8F3]">
+      <section className="relative overflow-hidden border-b border-linen bg-[#181512] text-[#FBF8F3]">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
           <div className="flex flex-col justify-center px-4 py-14 sm:px-8 lg:col-span-5 lg:py-24">
             <span className="inline-block w-fit rounded-full border border-[#C59B4A]/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C59B4A]">
@@ -73,13 +73,13 @@ export default function HomePage() {
       <CatalogBrowser />
 
       {/* Craftsmanship Strip */}
-      <section id="craft" className="border-y border-[#E6DDD0] bg-[#F3EDE2]">
+      <section id="craft" className="border-y border-linen bg-sand">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B85D3B]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
               Provenance &amp; Textiles
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-[#181512] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
               Every textile carries a city, a loom, and a hand.
             </h2>
           </div>
@@ -88,15 +88,15 @@ export default function HomePage() {
             {CRAFT_PILLARS.map((pillar) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-[#E6DDD0] bg-[#FBF8F3] p-6"
+                className="rounded-2xl border border-linen bg-ivory p-6"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B85D3B]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta">
                   {pillar.region}
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-[#181512]">
+                <h3 className="mt-2 font-display text-2xl font-semibold text-ink">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#655D54]">
+                <p className="mt-2 text-sm leading-relaxed text-muted">
                   {pillar.copy}
                 </p>
               </div>
@@ -107,7 +107,7 @@ export default function HomePage() {
 
       {/* Lookbook Callout */}
       <section id="lookbook" className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
-        <div className="grid items-center gap-10 rounded-3xl border border-[#E6DDD0] bg-[#1F2A44] p-8 text-[#FBF8F3] sm:p-12 lg:grid-cols-2">
+        <div className="grid items-center gap-10 rounded-3xl border border-linen bg-indigo p-8 text-[#FBF8F3] sm:p-12 lg:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C59B4A]">
               Atelier Dispatch • Lagos &amp; Beyond

@@ -25,12 +25,12 @@ export function CatalogBrowser() {
 
   return (
     <section id="shop" className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
-      <div className="flex flex-col gap-6 border-b border-[#E6DDD0] pb-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-6 border-b border-linen pb-6 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B85D3B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta">
             Harmattan Drop &apos;26
           </p>
-          <h2 className="mt-1 font-display text-4xl font-semibold tracking-tight text-[#181512]">
+          <h2 className="mt-1 font-display text-4xl font-semibold tracking-tight text-ink">
             The Collection
           </h2>
         </div>
@@ -41,7 +41,7 @@ export function CatalogBrowser() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Aso-Oke, Adire, linen..."
-            className="w-full rounded-full border border-[#E6DDD0] bg-white px-4 py-2 text-sm text-[#181512] placeholder:text-[#9C9386] focus:border-[#181512] focus:outline-none sm:w-64"
+            className="w-full rounded-full border border-linen bg-card px-4 py-2 text-sm text-ink placeholder:text-muted focus:border-ink focus:outline-none sm:w-64"
           />
         </div>
       </div>
@@ -56,8 +56,8 @@ export function CatalogBrowser() {
               onClick={() => setActiveCategory(category)}
               className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.12em] uppercase transition cursor-pointer ${
                 active
-                  ? "bg-[#181512] text-[#FBF8F3]"
-                  : "border border-[#E6DDD0] bg-white text-[#655D54] hover:border-[#181512] hover:text-[#181512]"
+                  ? "bg-btn text-btn-fg"
+                  : "border border-linen bg-card text-muted hover:border-ink hover:text-ink"
               }`}
             >
               {category}
@@ -67,15 +67,15 @@ export function CatalogBrowser() {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-[#E6DDD0] bg-white p-12 text-center">
-          <p className="font-display text-2xl text-[#181512]">No pieces match your filter</p>
+        <div className="mt-12 rounded-2xl border border-linen bg-card p-12 text-center">
+          <p className="font-display text-2xl text-ink">No pieces match your filter</p>
           <button
             type="button"
             onClick={() => {
               setActiveCategory("All");
               setSearch("");
             }}
-            className="mt-4 rounded-full bg-[#181512] px-5 py-2 text-xs font-semibold uppercase tracking-widest text-white cursor-pointer"
+            className="mt-4 rounded-full bg-btn px-5 py-2 text-xs font-semibold uppercase tracking-widest text-btn-fg cursor-pointer"
           >
             Reset Filters
           </button>
