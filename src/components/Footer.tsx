@@ -46,6 +46,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/wardrobe" className="hover:text-white">
+                Styling Wardrobe
+              </Link>
+            </li>
+            <li>
               <Link href="/lookbook" className="hover:text-white">
                 Lookbook
               </Link>

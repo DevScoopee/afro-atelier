@@ -36,6 +36,9 @@ export function Navbar() {
             <Link href="/#shop" className="transition hover:text-ink">
               Shop
             </Link>
+            <Link href="/wardrobe" className="transition hover:text-terracotta">
+              Wardrobe
+            </Link>
             <Link href="/lookbook" className="transition hover:text-ink">
               Lookbook
             </Link>
@@ -89,6 +92,13 @@ export function Navbar() {
               className="rounded-xl px-3 py-2.5 hover:bg-sand/60"
             >
               Shop Collection
+            </Link>
+            <Link
+              href="/wardrobe"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl px-3 py-2.5 text-terracotta hover:bg-sand/60"
+            >
+              Styling Wardrobe
             </Link>
             <Link
               href="/lookbook"

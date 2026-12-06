@@ -48,10 +48,10 @@ export default function HomePage() {
                 Shop Collection
               </Link>
               <Link
-                href="/lookbook"
+                href="/wardrobe"
                 className="rounded-full border border-white/25 bg-white/10 px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FBF8F3] backdrop-blur-md transition hover:border-white/50 hover:bg-white/15 sm:px-7 sm:py-3.5"
               >
-                View Lookbook
+                Style a Fit
               </Link>
             </div>
           </div>
